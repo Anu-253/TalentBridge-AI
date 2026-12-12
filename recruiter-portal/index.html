@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TalentBridge AI – Recruiter Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<nav><span class="logo">TalentBridge</span>
+<button class="t" data-v="rank">Ranked candidates</button><button class="t" data-v="compare">Compare <span id="nc" class="mono"></span></button><button class="t" data-v="short">Shortlist <span id="ns" class="mono"></span></button>
+<span class="sp"></span><span class="mono">Recruiter portal</span><button class="pill" id="post">Post a role →</button></nav>
+<header>
+<div class="mono" style="margin-top:36px" id="stats"></div>
+<h1 class="serif">Hire with reasons,<br><em>not guesses.</em></h1>
+<p class="lead">Every candidate is ranked against the job&#39;s real requirements. See what matches, what&#39;s missing and why, then shortlist with confidence.</p>
+</header>
+<div class="mono">Open roles</div>
+<div class="jobs" id="jobs"></div>
+<main id="main"></main>
+<p class="mono" style="padding:40px 0">Match scores are computed from required skills (70%), preferred skills (15%) and experience fit (15%).</p>
+</div>
+<dialog id="dlg"></dialog><div class="toast" id="toast"></div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

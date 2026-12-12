@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TalentBridge AI – Recruiter Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f6f2;--card:#fff;--ink:#141414;--mut:#6b6a66;--line:#e4e2dc;--acc:#e8541a;--ok:#1f7a4d;--okbg:#e3f2ea;--warn:#b4400f;--warnbg:#fde9df;--chip:#ebe9e3;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121211;--card:#1b1b1a;--ink:#f1efe9;--mut:#9b9992;--line:#2d2c2a;--acc:#ff7a45;--ok:#5fd09a;--okbg:#14291f;--warn:#ff9a6b;--warnbg:#33190d;--chip:#262523}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,system-ui,sans-serif}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;color:var(--mut)}
+.serif{font-family:'Instrument Serif',Georgia,serif;font-weight:400}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+nav{display:flex;align-items:center;gap:22px;height:56px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.logo{font-family:'Instrument Serif',Georgia,serif;font-size:22px;font-weight:600;margin-right:6px}
+.logo:before{content:"";display:inline-block;width:7px;height:7px;background:var(--acc);border-radius:50%;margin-right:8px;vertical-align:middle}
+nav button.t{background:none;border:0;padding:4px 0;color:var(--mut);border-bottom:2px solid transparent}
+nav button.t.on{color:var(--ink);border-color:var(--acc)}
+.sp{flex:1}.pill{background:var(--ink);color:var(--bg);border-radius:4px;padding:8px 14px;border:0;font-weight:500}
+h1{font-size:clamp(40px,7vw,68px);line-height:1.02;letter-spacing:-.02em;margin:14px 0 10px}
+h1 em{color:var(--acc)}
+.lead{color:var(--mut);max-width:520px;margin:0 0 26px;font-size:15px}
+.jobs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:18px 0 8px}
+.job{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px;text-align:left}
+.job.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.job h3{margin:6px 0 2px;font-size:22px;line-height:1.1}
+.sec{display:flex;align-items:end;justify-content:space-between;margin:34px 0 12px;gap:12px;flex-wrap:wrap}
+.sec h2{margin:0;font-size:30px}
+.cand{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:18px;margin-bottom:12px;display:grid;grid-template-columns:76px 1fr auto;gap:18px}
+.cand.rej{opacity:.5}.cand.sl{border-color:var(--ok)}
+.score{font-family:'Instrument Serif',Georgia,serif;font-size:44px;line-height:1}
+.bar{height:4px;background:var(--chip);border-radius:2px;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc)}
+.cand h3{margin:0;font-size:17px;font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}
+.tag{font:500 11px 'JetBrains Mono',monospace;padding:3px 7px;border-radius:3px;background:var(--chip)}
+.tag.ok{background:var(--okbg);color:var(--ok)}.tag.no{background:var(--warnbg);color:var(--warn)}
+.why{margin:6px 0 0;color:var(--mut);max-width:640px}
+.act{display:flex;flex-direction:column;gap:6px;min-width:112px}
+.b{border:1px solid var(--line);background:var(--card);border-radius:4px;padding:7px 10px;font-size:13px;text-align:center}
+.b.p{background:var(--ink);color:var(--bg);border-color:var(--ink)}.b.on{background:var(--ok);color:#fff;border-color:var(--ok)}.b.bad.on{background:var(--warn);border-color:var(--warn)}
+.b.cmp.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.delta{color:var(--ok)}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+th,td{padding:11px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:600}td:first-child{color:var(--mut);width:150px}
+.scroll{overflow-x:auto}
+.empty{border:1px dashed var(--line);border-radius:6px;padding:36px;text-align:center;color:var(--mut)}
+dialog{border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:0;width:min(640px,94vw);max-height:88vh}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+.dh{display:flex;justify-content:space-between;padding:20px 22px 0}
+.db{padding:6px 22px 22px}.db h4{margin:20px 0 6px;font-size:13px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 14px}
+.row{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:4px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+@media(max-width:640px){.cand{grid-template-columns:1fr}.act{flex-direction:row;flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><span class="logo">TalentBridge</span>
+<button class="t" data-v="rank">Ranked candidates</button><button class="t" data-v="compare">Compare <span id="nc" class="mono"></span></button><button class="t" data-v="short">Shortlist <span id="ns" class="mono"></span></button>
+<span class="sp"></span><span class="mono">Recruiter portal</span><button class="pill" id="post">Post a role →</button></nav>
+<header>
+<div class="mono" style="margin-top:36px" id="stats"></div>
+<h1 class="serif">Hire with reasons,<br><em>not guesses.</em></h1>
+<p class="lead">Every candidate is ranked against the job&#39;s real requirements. See what matches, what&#39;s missing and why, then shortlist with confidence.</p>
+</header>
+<div class="mono">Open roles</div>
+<div class="jobs" id="jobs"></div>
+<main id="main"></main>
+<p class="mono" style="padding:40px 0">Match scores are computed from required skills (70%), preferred skills (15%) and experience fit (15%).</p>
+</div>
+<dialog id="dlg"></dialog><div class="toast" id="toast"></div>
+<script>
+const JOBS=[
+{id:1,t:'Senior Frontend Engineer',co:'Stripe',loc:'Bengaluru · Hybrid',min:5,req:['React','TypeScript','CSS','Testing','REST APIs'],nice:['GraphQL','Accessibility','Next.js']},
+{id:2,t:'Data Scientist',co:'Flipkart',loc:'Bengaluru · Onsite',min:3,req:['Python','SQL','Machine Learning','Statistics','Pandas'],nice:['PyTorch','MLOps','Spark']},
+{id:3,t:'Senior Product Designer',co:'Figma',loc:'Remote · India',min:4,req:['Figma','UX Research','Prototyping','Design Systems'],nice:['Accessibility','HTML/CSS','Motion']}];
+const C=[
+{id:1,j:1,n:'Aarav Mehta',r:'Frontend Engineer',x:6,e:'B.Tech Computer Science',sk:['React','TypeScript','CSS','Testing','REST APIs','Next.js','Accessibility'],nw:['Testing'],up:'1 Dec 2026',v:4},
+{id:2,j:1,n:'Priya Nair',r:'UI Engineer',x:4,e:'B.E. Information Science',sk:['React','CSS','REST APIs','TypeScript','GraphQL'],nw:['TypeScript'],up:'30 Nov 2026',v:3},
+{id:3,j:1,n:'Rohan Das',r:'Web Developer',x:7,e:'BCA, MCA',sk:['React','CSS','REST APIs','Testing','GraphQL','Next.js'],nw:[],up:'12 Oct 2026',v:2},
+{id:4,j:1,n:'Sneha Iyer',r:'Junior Developer',x:2,e:'B.Sc Computer Science',sk:['React','CSS','REST APIs'],nw:['React'],up:'2 Dec 2026',v:5},
+{id:5,j:2,n:'Karthik Rao',r:'ML Engineer',x:4,e:'M.Tech Data Science',sk:['Python','SQL','Machine Learning','Statistics','Pandas','PyTorch'],nw:['PyTorch'],up:'28 Nov 2026',v:3},
+{id:6,j:2,n:'Ananya Sen',r:'Data Analyst',x:3,e:'M.Sc Statistics',sk:['Python','SQL','Pandas','Statistics'],nw:['Statistics'],up:'1 Dec 2026',v:6},
+{id:7,j:2,n:'Vikram Joshi',r:'Data Engineer',x:5,e:'B.Tech Electronics',sk:['Python','Machine Learning','Spark','MLOps','SQL'],nw:[],up:'3 Sep 2026',v:1},
+{id:8,j:3,n:'Meera Kapoor',r:'Product Designer',x:5,e:'B.Des Interaction Design',sk:['Figma','UX Research','Prototyping','Design Systems','Accessibility'],nw:['Design Systems'],up:'2 Dec 2026',v:4},
+{id:9,j:3,n:'Dev Malhotra',r:'Visual Designer',x:3,e:'B.A. Graphic Design',sk:['Figma','Prototyping','HTML/CSS','Motion'],nw:[],up:'20 Oct 2026',v:2},
+{id:10,j:3,n:'Isha Verma',r:'UX Designer',x:4,e:'M.Des HCI',sk:['Figma','UX Research','Prototyping','Design Systems','Motion','HTML/CSS'],nw:['Motion'],up:'29 Nov 2026',v:3}];
+const jb=id=>JOBS.find(j=>j.id==id);
+function calc(c,skills){const j=jb(c.j),s=skills||c.sk,
+rq=j.req.filter(k=>s.includes(k)),nc=j.nice.filter(k=>s.includes(k));
+const score=Math.round(70*rq.length/j.req.length+15*nc.length/j.nice.length+15*Math.min(c.x/j.min,1));
+return{score,rq,nc,mr:j.req.filter(k=>!s.includes(k)),mn:j.nice.filter(k=>!s.includes(k))}}
+function why(c){const j=jb(c.j),m=calc(c);
+let s=`${c.n} covers ${m.rq.length} of ${j.req.length} required skills`+(m.nc.length?` and ${m.nc.length} of ${j.nice.length} preferred (${m.nc.join(', ')})`:' and none of the preferred ones')+'. ';
+s+=c.x>=j.min?`${c.x} years of experience meets the ${j.min}-year bar. `:`${c.x} years is ${j.min-c.x} below the ${j.min}-year target. `;
+s+=m.mr.length?`Biggest gap: ${m.mr.join(', ')}.`:'No required-skill gaps.';return s}
+const tip={TypeScript:'Take a typed React project to production',Testing:'Add unit and integration tests to a portfolio repo','Machine Learning':'Complete an applied ML course with a deployed model',Statistics:'Cover hypothesis testing and regression',Pandas:'Build a data-cleaning project',SQL:'Practise window functions and joins',Python:'Build a small data project in Python',React:'Build and ship a React app','REST APIs':'Integrate a public API','UX Research':'Run and document a usability study','Design Systems':'Build a component library in Figma',Prototyping:'Prototype a flow end to end',Figma:'Complete a Figma design project',CSS:'Rebuild a responsive layout from scratch'};
+let S={v:'rank',job:1,st:{},cmp:[]};
+const $=q=>document.querySelector(q),tags=(a,c)=>a.map(k=>`<span class="tag ${c}">${k}</span>`).join('');
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1800)}
+function setSt(id,s){const c=C.find(x=>x.id==id);S.st[id]=S.st[id]==s?null:s;toast(S.st[id]?(s=='sl'?'Shortlisted ':'Rejected ')+c.n:'Cleared '+c.n);render()}
+function tog(id){const i=S.cmp.indexOf(id);if(i>=0)S.cmp.splice(i,1);else{if(S.cmp.length>=3)return toast('Compare up to 3 candidates');S.cmp.push(id)}render()}
+function card(c,rank){const m=calc(c),st=S.st[c.id];
+return`<article class="cand ${st=='rej'?'rej':st=='sl'?'sl':''}"><div><div class="score">${m.score}%</div><div class="bar"><i style="width:${m.score}%"></i></div><div class="mono" style="margin-top:6px">${rank?'Rank '+rank:jb(c.j).t.split(' ').slice(-2).join(' ')}</div></div>
+<div><h3>${c.n} <span class="mono">${c.r} · ${c.x} yrs</span></h3><div class="tags">${tags(m.rq.concat(m.nc),'ok')}${tags(m.mr,'no')}</div><p class="why">${why(c)}</p></div>
+<div class="act"><button class="b p" onclick="detail(${c.id})">View report</button><button class="b ${st=='sl'?'on':''}" onclick="setSt(${c.id},'sl')">${st=='sl'?'Shortlisted':'Shortlist'}</button><button class="b bad ${st=='rej'?'on':''}" onclick="setSt(${c.id},'rej')">${st=='rej'?'Rejected':'Reject'}</button><button class="b cmp ${S.cmp.includes(c.id)?'on':''}" onclick="tog(${c.id})">${S.cmp.includes(c.id)?'In compare':'Compare'}</button></div></article>`}
+function detail(id){const c=C.find(x=>x.id==id),j=jb(c.j),m=calc(c),old=calc(c,c.sk.filter(k=>!c.nw.includes(k))),d=m.score-old.score;
+const lvl=m.score>=85?'Ready now':m.score>=65?'Nearly ready':'Developing';
+$('#dlg').innerHTML=`<div class="dh"><div><div class="mono">${j.t} · ${j.co}</div><h2 class="serif" style="font-size:34px;margin:2px 0">${c.n}</h2><div class="mono">${c.r} · ${c.x} yrs · ${c.e}</div></div><button class="b" onclick="dlg.close()" aria-label="Close">✕</button></div>
+<div class="db"><h4>Skill-gap report <span class="mono">Readiness: ${lvl} · ${m.score}% match</span></h4><div class="box">
+<div class="row"><span>Required skills held</span><span>${tags(m.rq,'ok')||'None'}</span></div>
+<div class="row"><span>Missing required</span><span>${tags(m.mr,'no')||'None'}</span></div>
+<div class="row"><span>Preferred skills held</span><span>${tags(m.nc,'ok')||'None'}</span></div>
+<div class="row"><span>Missing preferred</span><span>${tags(m.mn,'no')||'None'}</span></div></div>
+<h4>Relevant qualifications</h4><div class="box"><div class="row"><span>Education</span><span>${c.e}</span></div><div class="row"><span>Experience</span><span>${c.x} years (target ${j.min})</span></div></div>
+${m.mr.length?`<h4>Suggested ways to close the gap</h4><div class="box">${m.mr.map(k=>`<div class="row"><span>${k}</span><span>${tip[k]||'Complete a hands-on project'}</span></div>`).join('')}</div>`:''}
+<h4>Latest resume <span class="mono">Version ${c.v} · updated ${c.up}</span></h4><div class="box"><div class="row"><span>All skills listed</span><span>${tags(c.sk,'')}</span></div>
+<div class="row"><span>Recently added</span><span>${c.nw.length?tags(c.nw,'ok'):'<span class="mono">No changes since last version</span>'}</span></div></div>
+<h4>Resume-to-opportunity simulation</h4><div class="box"><div class="row"><span>Match before update</span><span>${old.score}%</span></div><div class="row"><span>Match now</span><span><b>${m.score}%</b> <span class="${d?'delta':'mono'}">${d?'+'+d+' pts':'no change'}</span></span></div></div>
+<h4>Why this score</h4><p class="why" style="margin:0">${why(c)}</p>
+<div class="act" style="flex-direction:row;margin-top:18px"><button class="b" onclick="setSt(${c.id},'sl');dlg.close()">Shortlist</button><button class="b bad" onclick="setSt(${c.id},'rej');dlg.close()">Reject</button></div></div>`;$('#dlg').showModal()}
+const dlg=$('#dlg');
+function ranked(){return C.filter(c=>c.j==S.job).sort((a,b)=>calc(b).score-calc(a).score)}
+function render(){document.querySelectorAll('nav .t').forEach(b=>b.classList.toggle('on',b.dataset.v==S.v));
+$('#nc').textContent=S.cmp.length||'';const sl=C.filter(c=>S.st[c.id]=='sl');$('#ns').textContent=sl.length||'';
+$('#stats').textContent=`${C.length} candidates · ${JOBS.length} open roles · ${sl.length} shortlisted`;
+$('#jobs').innerHTML=JOBS.map(j=>`<button class="job ${j.id==S.job?'on':''}" onclick="S.job=${j.id};S.v='rank';render()"><div class="mono">${j.co} · ${j.loc}</div><h3 class="serif">${j.t}</h3><div class="mono">${C.filter(c=>c.j==j.id).length} applicants · ${j.min}+ yrs</div></button>`).join('');
+let h='';const j=jb(S.job);
+if(S.v=='rank'){h=`<div class="sec"><h2 class="serif">AI-ranked for ${j.t}.</h2><span class="mono">Best match first</span></div>`+ranked().map((c,i)=>card(c,i+1)).join('')}
+else if(S.v=='compare'){const cs=S.cmp.map(i=>C.find(c=>c.id==i));h=`<div class="sec"><h2 class="serif">Side by side.</h2><span class="mono">Pick up to 3 from the ranked list</span></div>`;
+if(cs.length<2)h+=`<div class="empty">Select at least two candidates with “Compare” to see them here.</div>`;
+else{const sk=[...new Set(cs.flatMap(c=>jb(c.j).req.concat(jb(c.j).nice)))];
+h+=`<div class="scroll"><table><tr><th></th>${cs.map(c=>`<th>${c.n}<div class="mono">${jb(c.j).t}</div></th>`).join('')}</tr>
+<tr><td>Match</td>${cs.map(c=>`<td class="serif" style="font-size:30px">${calc(c).score}%</td>`).join('')}</tr>
+<tr><td>Experience</td>${cs.map(c=>`<td>${c.x} yrs vs ${jb(c.j).min} target</td>`).join('')}</tr>
+<tr><td>Education</td>${cs.map(c=>`<td>${c.e}</td>`).join('')}</tr>
+${sk.map(k=>`<tr><td>${k}</td>${cs.map(c=>{const jj=jb(c.j),rel=jj.req.includes(k)?'required':jj.nice.includes(k)?'preferred':null;return`<td>${!rel?'<span class="mono">n/a</span>':c.sk.includes(k)?`<span class="tag ok">Has</span> <span class="mono">${rel}</span>`:`<span class="tag no">Missing</span> <span class="mono">${rel}</span>`}</td>`}).join('')}</tr>`).join('')}
+<tr><td>Why</td>${cs.map(c=>`<td>${why(c)}</td>`).join('')}</tr>
+<tr><td>Decision</td>${cs.map(c=>`<td><button class="b ${S.st[c.id]=='sl'?'on':''}" onclick="setSt(${c.id},'sl')">Shortlist</button> <button class="b bad ${S.st[c.id]=='rej'?'on':''}" onclick="setSt(${c.id},'rej')">Reject</button></td>`).join('')}</tr></table></div>`}}
+else{const sl=C.filter(c=>S.st[c.id]=='sl'),rj=C.filter(c=>S.st[c.id]=='rej');h=`<div class="sec"><h2 class="serif">Your shortlist.</h2><span class="mono">${rj.length} rejected</span></div>`+(sl.length?sl.sort((a,b)=>calc(b).score-calc(a).score).map(c=>card(c)).join(''):`<div class="empty">Nobody shortlisted yet. Open the ranked list and shortlist your strongest matches.</div>`)}
+$('#main').innerHTML=h}
+document.querySelectorAll('nav .t').forEach(b=>b.onclick=()=>{S.v=b.dataset.v;render()});
+$('#post').onclick=()=>toast('Role posting is not part of this demo');
+render();
+</script>
+</body>
+</html>
