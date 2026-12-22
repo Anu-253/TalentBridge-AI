@@ -1,0 +1,7 @@
+body .app-container{background:var(--bg);color:var(--ink);font-family:var(--sans)}
+.app-container h1,.app-container h2,.app-container h3{font-family:var(--sans);font-weight:600;letter-spacing:-.025em}
+.app-container .main-header{background:var(--bg);border-bottom:1px solid var(--line)}
+.app-container .logo,.app-container .logo-ai{color:var(--ink);font-family:var(--sans);font-weight:700}
+.app-container .logo-ai{font-size:.55em;vertical-align:super}
+.app-container .nav-item.active{background:var(--ink);color:var(--bg)}
+.app-container .nav-item.active *{color:var(--bg)}

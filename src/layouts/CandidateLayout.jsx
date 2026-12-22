@@ -1,17 +1,20 @@
 import { useState, useEffect } from "react";
-import { NavLink, Outlet } from "react-router-dom";
+import { NavLink, Outlet, useNavigate } from "react-router-dom";
+
 import {
   LayoutDashboard,
   Brain,
   BriefcaseBusiness,
   FileText,
   Bell,
-  Sparkles,
   Sun,
   Moon,
+  LogOut,
 } from "lucide-react";
+import Logo from "../Logo";
 
 function CandidateLayout() {
+  const navigate = useNavigate();
 
   const [darkMode, setDarkMode] = useState(() => {
     return localStorage.getItem("theme") !== "light";
@@ -26,24 +29,28 @@ function CandidateLayout() {
     setDarkMode((prev) => !prev);
   };
 
+  const handleLogout = () => {
+    navigate("/");
+  };
+
   const navItems = [
     {
-      to: "/dashboard",
+      to: "/candidate/dashboard",
       label: "Dashboard",
       icon: LayoutDashboard,
     },
     {
-      to: "/career-readiness",
+      to: "/candidate/career-readiness",
       label: "Career Readiness",
       icon: Brain,
     },
     {
-      to: "/job-matching",
+      to: "/candidate/job-matching",
       label: "AI Job Matching",
       icon: BriefcaseBusiness,
     },
     {
-      to: "/resume-simulator",
+      to: "/candidate/resume-simulator",
       label: "Resume Simulator",
       icon: FileText,
     },
@@ -52,16 +59,26 @@ function CandidateLayout() {
   return (
     <div className="app-container">
 
+      {/* HEADER */}
+
       <header className="main-header">
 
-        <div className="logo">
-          <Sparkles size={23} />
+        <div
+          className="logo"
+          onClick={() => navigate("/candidate/dashboard")}
+          style={{ cursor: "pointer" }}
+        >
+          <Logo />
+
           <span>
             TalentBridge<span className="logo-ai"> AI</span>
           </span>
         </div>
 
+        {/* NAVIGATION */}
+
         <nav className="main-nav">
+
           {navItems.map((item) => {
             const Icon = item.icon;
 
@@ -78,7 +95,10 @@ function CandidateLayout() {
               </NavLink>
             );
           })}
+
         </nav>
+
+        {/* PROFILE ACTIONS */}
 
         <div className="header-profile">
 
@@ -91,15 +111,28 @@ function CandidateLayout() {
             {darkMode ? <Sun size={19} /> : <Moon size={19} />}
           </button>
 
-          <button className="notification-button" aria-label="Notifications">
+          <button
+            className="notification-button"
+            aria-label="Notifications"
+          >
             <Bell size={19} />
           </button>
 
           <div className="profile-avatar">S</div>
 
+          <button
+            className="logout-button"
+            onClick={handleLogout}
+            title="Logout"
+          >
+            <LogOut size={18} />
+          </button>
+
         </div>
 
       </header>
+
+      {/* PAGE CONTENT */}
 
       <main className="main-content">
 

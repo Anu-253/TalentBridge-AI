@@ -188,7 +188,7 @@ function CareerReadiness() {
 
               <Bar
                 dataKey="score"
-                fill="#7155e8"
+                fill="#0b0b0a"
                 radius={[0, 8, 8, 0]}
                 barSize={17}
               />

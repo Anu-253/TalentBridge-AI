@@ -1,14 +1,16 @@
 
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Sparkles, ArrowLeft, UserRound } from "lucide-react";
-import "./CandidateLogin.css";
+import { ArrowLeft, ArrowRight, Eye, EyeOff } from "lucide-react";
+import Logo from "../Logo";
+import "./Auth.css";
 
 function CandidateLogin() {
   const navigate = useNavigate();
 
   const [isRegister, setIsRegister] = useState(false);
   const [error, setError] = useState("");
+  const [show, setShow] = useState({});
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -35,123 +37,113 @@ function CandidateLogin() {
   };
 
   return (
-    <div className="auth-page">
+    <div className={`auth-page ${isRegister ? "auth-register" : "auth-login"}`}>
+      <header className="auth-header">
+        <div className="auth-logo"><Logo /><span>TalentBridge<sup>AI</sup></span></div>
+        <button className="auth-back" onClick={() => navigate("/")}>
+          <ArrowLeft size={18} />
+          Back to home
+        </button>
+      </header>
 
-      <button className="auth-back" onClick={() => navigate("/")}>
-        <ArrowLeft size={18} />
-        Back
-      </button>
+      <main className="auth-main">
+        <section className="auth-hero">
+          <h2>Find the<br /><em>right</em> job.</h2>
 
-      <div className="auth-container">
+        <p className="auth-subtitle">See where your skills fit and what to learn next.</p>
+        </section>
 
-        <div className="auth-logo">
-          <Sparkles size={27} />
-          <span>TalentBridge <span>AI</span></span>
-        </div>
-
-        <div className="auth-icon">
-          <UserRound size={28} />
-        </div>
-
-        <h1>
-          {isRegister ? "Create Your Account" : "Welcome Back!"}
-        </h1>
-
-        <p className="auth-subtitle">
-          {isRegister
-            ? "Create your candidate account and discover new opportunities."
-            : "Sign in to continue your career journey."}
-        </p>
+        <section className="auth-container">
+          <span className="auth-eyebrow">Candidate Portal</span>
+          <h1>
+            {isRegister ? "Create your account" : "Welcome back"}
+          </h1>
 
         <form onSubmit={handleSubmit}>
 
           {isRegister && (
             <div className="auth-field">
-              <label>Full Name</label>
+              <label>Full name</label>
               <input
                 type="text"
                 name="fullName"
-                placeholder="Enter your full name"
                 required
               />
             </div>
           )}
 
           <div className="auth-field">
-            <label>Email Address</label>
+            <label>Email address</label>
             <input
               type="email"
               name="email"
-              placeholder="Enter your email"
               required
             />
           </div>
 
           <div className="auth-field">
             <label>Password</label>
-            <input
-              type="password"
-              name="password"
-              placeholder="Enter your password"
+            <div className="auth-password">
+              <input
+                type={show.password ? "text" : "password"}
+                name="password"
               minLength="8"
               required
             />
+              <button type="button" aria-label={show.password ? "Hide password" : "Show password"} onClick={() => setShow({ ...show, password: !show.password })}>
+                {show.password ? <EyeOff size={20} /> : <Eye size={20} />}
+              </button>
+            </div>
           </div>
 
           {isRegister && (
             <div className="auth-field">
-              <label>Confirm Password</label>
+              <label>Confirm password</label>
+              <div className="auth-password">
               <input
-                type="password"
+                type={show.confirmPassword ? "text" : "password"}
                 name="confirmPassword"
-                placeholder="Confirm your password"
                 minLength="8"
                 required
               />
+              <button type="button" aria-label={show.confirmPassword ? "Hide password" : "Show password"} onClick={() => setShow({ ...show, confirmPassword: !show.confirmPassword })}>
+                {show.confirmPassword ? <EyeOff size={20} /> : <Eye size={20} />}
+              </button>
             </div>
-          )}
-
-          {!isRegister && (
-            <div className="forgot-password">
-              <button type="button">Forgot Password?</button>
             </div>
           )}
 
           {error && (
             <p
-              role="alert"
-              style={{
-                color: "#ff7a45",
-                fontSize: "13px",
-                marginTop: "12px",
-                lineHeight: "1.5",
-              }}
+              role="alert" className="auth-error"
             >
               {error}
             </p>
           )}
 
           <button type="submit" className="auth-submit">
-            {isRegister ? "Create Account" : "Login"}
+            {isRegister ? "Create account" : "Sign in"} <ArrowRight size={18} />
           </button>
 
         </form>
 
         <div className="auth-switch">
           {isRegister
-            ? "Already have an account?"
-            : "Don't have an account?"}
+            ? "Already registered?"
+            : "New here?"}
 
           <button type="button" onClick={handleModeChange}>
-            {isRegister ? "Login" : "Register"}
+            {isRegister ? "Sign in" : "Create an account"}
           </button>
         </div>
 
-        <div className="auth-footer">
-          Candidate Portal | TalentBridge AI
-        </div>
+        </section>
+      </main>
 
-      </div>
+      <footer className="auth-footer">
+        <span>© 2026 TalentBridge AI</span>
+        <span className="auth-links"><span>Privacy</span><span>Terms</span></span>
+      </footer>
     </div>
   );
 }

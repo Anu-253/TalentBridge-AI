@@ -1,19 +1,21 @@
-@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap');
 
 :root {
-  font-family: 'Inter', sans-serif;
+  --sans: 'Google Sans', 'Instrument Sans', system-ui, sans-serif;
+  color-scheme: light;
+  font-family: var(--sans);
 
-  --bg: #121211;
-  --card: #1b1b1a;
-  --ink: #f1efe9;
-  --mut: #9b9992;
-  --line: #2d2c2a;
-  --acc: #ff7a45;
-  --ok: #5fd09a;
-  --okbg: #14291f;
-  --warn: #ff9a6b;
-  --warnbg: #33190d;
-  --chip: #262523;
+  --bg: #f8f8f5;
+  --card: #fbfbf9;
+  --ink: #0b0b0a;
+  --mut: #55554f;
+  --line: #cfcfc9;
+  --acc: #0b0b0a;
+  --ok: #0b0b0a;
+  --okbg: #efefeb;
+  --warn: #0b0b0a;
+  --warnbg: #efefeb;
+  --chip: #efefeb;
 
   /* Existing CSS compatibility */
   --muted: var(--mut);
@@ -44,7 +46,7 @@ body {
   min-height: 100vh;
   background: var(--bg);
   color: var(--ink);
-  font-family: 'Inter', sans-serif;
+  font-family: var(--sans);
 }
 
 button,
@@ -66,11 +68,11 @@ a {
 h1,
 h2,
 h3 {
-  font-family: 'Instrument Serif', serif;
+  font-family: var(--sans);
   font-weight: 400;
 }
 
 ::selection {
-  background: #ff7a45;
-  color: #121211;
+  background: #0b0b0a;
+  color: #f8f8f5;
 }

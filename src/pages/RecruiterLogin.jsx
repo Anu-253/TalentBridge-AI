@@ -1,14 +1,16 @@
 
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Sparkles, ArrowLeft, Building2 } from "lucide-react";
-import "./RecruiterLogin.css";
+import { ArrowLeft, ArrowRight, Eye, EyeOff } from "lucide-react";
+import Logo from "../Logo";
+import "./Auth.css";
 
 function RecruiterLogin() {
   const navigate = useNavigate();
 
   const [isRegister, setIsRegister] = useState(false);
   const [error, setError] = useState("");
+  const [show, setShow] = useState({});
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -35,44 +37,37 @@ function RecruiterLogin() {
   };
 
   return (
-    <div className="recruiter-auth-page">
+    <div className="auth-page">
+      <header className="auth-header">
+        <div className="auth-logo"><Logo /><span>TalentBridge<sup>AI</sup></span></div>
+        <button className="auth-back" onClick={() => navigate("/")}>
+          <ArrowLeft size={18} />
+          Back
+        </button>
+      </header>
 
-      <button
-        className="recruiter-auth-back"
-        onClick={() => navigate("/")}
-      >
-        <ArrowLeft size={18} />
-        Back
-      </button>
+      <main className="auth-main">
+        <section className="auth-hero">
+          <h2>Connecting <em>Talent.</em><br />Creating <em>Opportunities.</em></h2>
 
-      <div className="recruiter-auth-container">
-
-        <div className="recruiter-auth-logo">
-          <Sparkles size={27} />
-          <span>
-            TalentBridge <span>AI</span>
-          </span>
-        </div>
-
-        <div className="recruiter-auth-icon">
-          <Building2 size={28} />
-        </div>
-
-        <h1>
-          {isRegister ? "Create Recruiter Account" : "Welcome Back!"}
-        </h1>
-
-        <p className="recruiter-auth-subtitle">
+        <p className="auth-subtitle">
           {isRegister
             ? "Join TalentBridge AI and discover exceptional talent."
             : "Sign in to manage your recruitment activities."}
         </p>
+        </section>
+
+        <section className="auth-container">
+          <span className="auth-eyebrow">Recruiter Portal</span>
+          <h1>
+            {isRegister ? "Create Recruiter Account" : "Welcome Back!"}
+          </h1>
 
         <form onSubmit={handleSubmit}>
 
           {isRegister && (
             <>
-              <div className="recruiter-auth-field">
+              <div className="auth-field">
                 <label>Recruiter Name</label>
                 <input
                   type="text"
@@ -82,7 +77,7 @@ function RecruiterLogin() {
                 />
               </div>
 
-              <div className="recruiter-auth-field">
+              <div className="auth-field">
                 <label>Company Name</label>
                 <input
                   type="text"
@@ -94,7 +89,7 @@ function RecruiterLogin() {
             </>
           )}
 
-          <div className="recruiter-auth-field">
+          <div className="auth-field">
             <label>Official Email Address</label>
             <input
               type="email"
@@ -104,27 +99,37 @@ function RecruiterLogin() {
             />
           </div>
 
-          <div className="recruiter-auth-field">
+          <div className="auth-field">
             <label>Password</label>
-            <input
-              type="password"
-              name="password"
+            <div className="auth-password">
+              <input
+                type={show.password ? "text" : "password"}
+                name="password"
               placeholder="Enter your password"
               minLength="8"
               required
             />
+              <button type="button" aria-label={show.password ? "Hide password" : "Show password"} onClick={() => setShow({ ...show, password: !show.password })}>
+                {show.password ? <EyeOff size={20} /> : <Eye size={20} />}
+              </button>
+            </div>
           </div>
 
           {isRegister && (
-            <div className="recruiter-auth-field">
+            <div className="auth-field">
               <label>Confirm Password</label>
+              <div className="auth-password">
               <input
-                type="password"
+                type={show.confirmPassword ? "text" : "password"}
                 name="confirmPassword"
                 placeholder="Confirm your password"
                 minLength="8"
                 required
               />
+              <button type="button" aria-label={show.confirmPassword ? "Hide password" : "Show password"} onClick={() => setShow({ ...show, confirmPassword: !show.confirmPassword })}>
+                {show.confirmPassword ? <EyeOff size={20} /> : <Eye size={20} />}
+              </button>
+            </div>
             </div>
           )}
 
@@ -138,13 +143,7 @@ function RecruiterLogin() {
 
           {error && (
             <p
-              role="alert"
-              style={{
-                color: "#ff7a45",
-                fontSize: "13px",
-                marginTop: "12px",
-                lineHeight: "1.5",
-              }}
+              role="alert" className="auth-error"
             >
               {error}
             </p>
@@ -152,14 +151,14 @@ function RecruiterLogin() {
 
           <button
             type="submit"
-            className="recruiter-auth-submit"
+            className="auth-submit"
           >
-            {isRegister ? "Create Account" : "Login"}
+            {isRegister ? "Create Account" : "Login"} <ArrowRight size={18} />
           </button>
 
         </form>
 
-        <div className="recruiter-auth-switch">
+        <div className="auth-switch">
           {isRegister
             ? "Already have an account?"
             : "Don't have an account?"}
@@ -169,11 +168,10 @@ function RecruiterLogin() {
           </button>
         </div>
 
-        <div className="recruiter-auth-footer">
-          Recruiter Portal | TalentBridge AI
-        </div>
+        </section>
+      </main>
 
-      </div>
+      <footer className="auth-footer">© 2026 TalentBridge AI</footer>
     </div>
   );
 }

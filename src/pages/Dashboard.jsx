@@ -17,7 +17,7 @@ import {
 
 function Dashboard() {
   const readinessData = [
-    { name: "Readiness", value: 76, fill: "#7155e8" },
+    { name: "Readiness", value: 76, fill: "#0b0b0a" },
   ];
 
   const skills = [
@@ -127,7 +127,7 @@ function Dashboard() {
                 <RadialBar
                   dataKey="value"
                   cornerRadius={20}
-                  background={{ fill: "#eeeafc" }}
+                  background={{ fill: "#0b0b0a" }}
                 />
               </RadialBarChart>
             </ResponsiveContainer>
