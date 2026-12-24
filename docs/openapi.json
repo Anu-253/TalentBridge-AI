@@ -1,0 +1,853 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "TalentBridge AI | Member 4 contract demo",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/v1/parse-resume": {
+      "post": {
+        "summary": "Parse Resume",
+        "operationId": "parse_resume_v1_parse_resume_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TextInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ParsedResume"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/match": {
+      "post": {
+        "summary": "Match",
+        "operationId": "match_v1_match_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Pair"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MatchResult"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/skill-gap": {
+      "post": {
+        "summary": "Gap",
+        "operationId": "gap_v1_skill_gap_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Pair"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SkillGapResult"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/readiness": {
+      "post": {
+        "summary": "Readiness",
+        "operationId": "readiness_v1_readiness_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReadinessInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReadinessResult"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/simulate": {
+      "post": {
+        "summary": "Simulate",
+        "operationId": "simulate_v1_simulate_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Comparison"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SimulationResult"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "CandidateProfile": {
+        "properties": {
+          "displayName": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Displayname"
+          },
+          "skills": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Skills",
+            "default": []
+          },
+          "experienceYears": {
+            "type": "number",
+            "title": "Experienceyears",
+            "default": 0
+          },
+          "education": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Education",
+            "default": []
+          },
+          "resumeText": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resumetext"
+          }
+        },
+        "type": "object",
+        "title": "CandidateProfile"
+      },
+      "Comparison": {
+        "properties": {
+          "original": {
+            "$ref": "#/components/schemas/CandidateProfile"
+          },
+          "updated": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CandidateProfile"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "job": {
+            "$ref": "#/components/schemas/JobProfile"
+          }
+        },
+        "type": "object",
+        "required": [
+          "original",
+          "job"
+        ],
+        "title": "Comparison"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "JobProfile": {
+        "properties": {
+          "jobId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Jobid"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title",
+            "default": ""
+          },
+          "requiredSkills": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Requiredskills",
+            "default": []
+          },
+          "preferredSkills": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Preferredskills",
+            "default": []
+          },
+          "experienceMin": {
+            "type": "integer",
+            "title": "Experiencemin",
+            "default": 0
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          }
+        },
+        "type": "object",
+        "title": "JobProfile"
+      },
+      "MatchResult": {
+        "properties": {
+          "score": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Score"
+          },
+          "matchLevel": {
+            "type": "string",
+            "title": "Matchlevel"
+          },
+          "readinessLevel": {
+            "type": "string",
+            "title": "Readinesslevel"
+          },
+          "requiredCoverage": {
+            "type": "integer",
+            "title": "Requiredcoverage"
+          },
+          "requiredMatched": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Requiredmatched"
+          },
+          "requiredMissing": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Requiredmissing"
+          },
+          "preferredMatched": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Preferredmatched"
+          },
+          "preferredMissing": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Preferredmissing"
+          },
+          "experienceMet": {
+            "type": "boolean",
+            "title": "Experiencemet"
+          },
+          "explanation": {
+            "type": "string",
+            "title": "Explanation"
+          },
+          "provider": {
+            "type": "string",
+            "title": "Provider",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "required": [
+          "score",
+          "matchLevel",
+          "readinessLevel",
+          "requiredCoverage",
+          "requiredMatched",
+          "requiredMissing",
+          "preferredMatched",
+          "preferredMissing",
+          "experienceMet",
+          "explanation"
+        ],
+        "title": "MatchResult"
+      },
+      "Pair": {
+        "properties": {
+          "candidate": {
+            "$ref": "#/components/schemas/CandidateProfile"
+          },
+          "job": {
+            "$ref": "#/components/schemas/JobProfile"
+          }
+        },
+        "type": "object",
+        "required": [
+          "candidate",
+          "job"
+        ],
+        "title": "Pair"
+      },
+      "ParsedResume": {
+        "properties": {
+          "skills": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Skills",
+            "default": []
+          },
+          "education": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Education",
+            "default": []
+          },
+          "experienceYears": {
+            "type": "number",
+            "title": "Experienceyears",
+            "default": 0
+          },
+          "email": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Email"
+          },
+          "phone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Phone"
+          },
+          "wordCount": {
+            "type": "integer",
+            "title": "Wordcount",
+            "default": 0
+          },
+          "provider": {
+            "type": "string",
+            "title": "Provider",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "title": "ParsedResume"
+      },
+      "ReadinessInput": {
+        "properties": {
+          "candidate": {
+            "$ref": "#/components/schemas/CandidateProfile"
+          },
+          "jobs": {
+            "items": {
+              "$ref": "#/components/schemas/JobProfile"
+            },
+            "type": "array",
+            "title": "Jobs"
+          },
+          "target": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/JobProfile"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "candidate",
+          "jobs"
+        ],
+        "title": "ReadinessInput"
+      },
+      "ReadinessResult": {
+        "properties": {
+          "overallScore": {
+            "type": "integer",
+            "title": "Overallscore"
+          },
+          "level": {
+            "type": "string",
+            "title": "Level"
+          },
+          "skills": {
+            "items": {
+              "$ref": "#/components/schemas/SkillLevel"
+            },
+            "type": "array",
+            "title": "Skills"
+          },
+          "strongSkills": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Strongskills"
+          },
+          "missingSkills": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Missingskills"
+          },
+          "recommendations": {
+            "items": {
+              "$ref": "#/components/schemas/Recommendation"
+            },
+            "type": "array",
+            "title": "Recommendations"
+          },
+          "basedOnJobs": {
+            "type": "integer",
+            "title": "Basedonjobs"
+          },
+          "targetJobId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Targetjobid"
+          },
+          "provider": {
+            "type": "string",
+            "title": "Provider",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "required": [
+          "overallScore",
+          "level",
+          "skills",
+          "strongSkills",
+          "missingSkills",
+          "recommendations",
+          "basedOnJobs"
+        ],
+        "title": "ReadinessResult"
+      },
+      "Recommendation": {
+        "properties": {
+          "skill": {
+            "type": "string",
+            "title": "Skill"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "priority": {
+            "type": "string",
+            "title": "Priority"
+          },
+          "duration": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Duration"
+          },
+          "durationIsEstimate": {
+            "type": "boolean",
+            "title": "Durationisestimate",
+            "default": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "skill",
+          "title",
+          "description",
+          "priority"
+        ],
+        "title": "Recommendation"
+      },
+      "SimulationResult": {
+        "properties": {
+          "before": {
+            "$ref": "#/components/schemas/MatchResult"
+          },
+          "after": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MatchResult"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "delta": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Delta"
+          },
+          "skillsAdded": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Skillsadded",
+            "default": []
+          },
+          "skillsRemoved": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Skillsremoved",
+            "default": []
+          },
+          "suggestions": {
+            "items": {
+              "$ref": "#/components/schemas/Suggestion"
+            },
+            "type": "array",
+            "title": "Suggestions",
+            "default": []
+          },
+          "provider": {
+            "type": "string",
+            "title": "Provider",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "required": [
+          "before"
+        ],
+        "title": "SimulationResult"
+      },
+      "SkillGapResult": {
+        "properties": {
+          "matchedSkills": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Matchedskills"
+          },
+          "missingRequired": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Missingrequired"
+          },
+          "missingPreferred": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Missingpreferred"
+          },
+          "recommendations": {
+            "items": {
+              "$ref": "#/components/schemas/Recommendation"
+            },
+            "type": "array",
+            "title": "Recommendations"
+          },
+          "provider": {
+            "type": "string",
+            "title": "Provider",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "required": [
+          "matchedSkills",
+          "missingRequired",
+          "missingPreferred",
+          "recommendations"
+        ],
+        "title": "SkillGapResult"
+      },
+      "SkillLevel": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "level": {
+            "type": "string",
+            "title": "Level"
+          },
+          "score": {
+            "type": "integer",
+            "title": "Score"
+          },
+          "scoreBasis": {
+            "type": "string",
+            "title": "Scorebasis",
+            "default": "level-mapped"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "level",
+          "score"
+        ],
+        "title": "SkillLevel"
+      },
+      "Suggestion": {
+        "properties": {
+          "skill": {
+            "type": "string",
+            "title": "Skill"
+          },
+          "type": {
+            "type": "string",
+            "title": "Type"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          }
+        },
+        "type": "object",
+        "required": [
+          "skill",
+          "type",
+          "text"
+        ],
+        "title": "Suggestion"
+      },
+      "TextInput": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "title": "Text"
+          }
+        },
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "title": "TextInput"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}
