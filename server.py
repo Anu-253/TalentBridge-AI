@@ -1,3 +1,4 @@
+
 """TalentBridge AI - Member 4 API Server."""
 
 import io
@@ -18,6 +19,12 @@ from app.services.ai.types import (
     SkillGapResult,
     ReadinessResult,
     SimulationResult,
+)
+
+# NEW: Groq Generative AI service
+from app.services.ai.groq_service import (
+    GroqCareerAdvisor,
+    GroqServiceError,
 )
 
 
@@ -234,6 +241,58 @@ def gap(body: Pair) -> SkillGapResult:
         body.candidate,
         body.job,
     )
+
+
+# --------------------------------------------------
+# NEW FEATURE: GENERATIVE AI CAREER ADVISOR (GROQ)
+# --------------------------------------------------
+
+@app.post("/v1/career-advice")
+def career_advice(body: Pair):
+
+    # Step 1: Calculate candidate-job compatibility
+    # using the existing ML engine.
+
+    match_result = service.match(
+        body.candidate,
+        body.job,
+    )
+
+    # Step 2: Identify skill gaps using existing ML logic.
+
+    skill_gap_result = service.skill_gap(
+        body.candidate,
+        body.job,
+    )
+
+    # Step 3: Generate personalized advice using Groq.
+
+    try:
+        advisor = GroqCareerAdvisor()
+
+        advice = advisor.generate_advice(
+            candidate=body.candidate.model_dump(),
+            job=body.job.model_dump(),
+            match_result=match_result.model_dump(),
+            skill_gap_result=skill_gap_result.model_dump(),
+        )
+
+    except GroqServiceError as error:
+        raise HTTPException(
+            status_code=503,
+            detail=str(error),
+        ) from error
+
+    # Step 4: Return ML results and Generative AI advice.
+
+    return {
+        "candidateName": body.candidate.displayName,
+        "jobTitle": body.job.title,
+        "matchResult": match_result.model_dump(),
+        "skillGap": skill_gap_result.model_dump(),
+        "careerAdvice": advice,
+        "provider": "groq",
+    }
 
 
 # --------------------------------------------------
