@@ -1,0 +1,126 @@
+{
+  "/v1/parse-resume": {
+    "text": "Python and SQL. 2 years experience."
+  },
+  "/v1/match": {
+    "candidate": {
+      "displayName": null,
+      "skills": [
+        "Python"
+      ],
+      "experienceYears": 2.0,
+      "education": [],
+      "resumeText": null
+    },
+    "job": {
+      "jobId": "sample-1",
+      "title": "Data Engineer",
+      "requiredSkills": [
+        "Python",
+        "SQL"
+      ],
+      "preferredSkills": [
+        "AWS"
+      ],
+      "experienceMin": 2,
+      "description": null
+    }
+  },
+  "/v1/skill-gap": {
+    "candidate": {
+      "displayName": null,
+      "skills": [
+        "Python"
+      ],
+      "experienceYears": 2.0,
+      "education": [],
+      "resumeText": null
+    },
+    "job": {
+      "jobId": "sample-1",
+      "title": "Data Engineer",
+      "requiredSkills": [
+        "Python",
+        "SQL"
+      ],
+      "preferredSkills": [
+        "AWS"
+      ],
+      "experienceMin": 2,
+      "description": null
+    }
+  },
+  "/v1/readiness": {
+    "candidate": {
+      "displayName": null,
+      "skills": [
+        "Python"
+      ],
+      "experienceYears": 2.0,
+      "education": [],
+      "resumeText": null
+    },
+    "jobs": [
+      {
+        "jobId": "sample-1",
+        "title": "Data Engineer",
+        "requiredSkills": [
+          "Python",
+          "SQL"
+        ],
+        "preferredSkills": [
+          "AWS"
+        ],
+        "experienceMin": 2,
+        "description": null
+      }
+    ],
+    "target": {
+      "jobId": "sample-1",
+      "title": "Data Engineer",
+      "requiredSkills": [
+        "Python",
+        "SQL"
+      ],
+      "preferredSkills": [
+        "AWS"
+      ],
+      "experienceMin": 2,
+      "description": null
+    }
+  },
+  "/v1/simulate": {
+    "original": {
+      "displayName": null,
+      "skills": [
+        "Python"
+      ],
+      "experienceYears": 2.0,
+      "education": [],
+      "resumeText": null
+    },
+    "updated": {
+      "displayName": null,
+      "skills": [
+        "Python",
+        "SQL"
+      ],
+      "experienceYears": 2.0,
+      "education": [],
+      "resumeText": null
+    },
+    "job": {
+      "jobId": "sample-1",
+      "title": "Data Engineer",
+      "requiredSkills": [
+        "Python",
+        "SQL"
+      ],
+      "preferredSkills": [
+        "AWS"
+      ],
+      "experienceMin": 2,
+      "description": null
+    }
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "/v1/parse-resume": {
+    "skills": [
+      "Python",
+      "SQL"
+    ],
+    "education": [],
+    "experienceYears": 2.0,
+    "email": null,
+    "phone": null,
+    "wordCount": 6,
+    "provider": "mock-deterministic"
+  },
+  "/v1/match": {
+    "score": 50,
+    "matchLevel": "Needs Improvement",
+    "readinessLevel": "Developing",
+    "requiredCoverage": 50,
+    "requiredMatched": [
+      "Python"
+    ],
+    "requiredMissing": [
+      "SQL"
+    ],
+    "preferredMatched": [],
+    "preferredMissing": [
+      "AWS"
+    ],
+    "experienceMet": true,
+    "explanation": "This candidate covers 1 of 2 required skills and none of the preferred ones. 2 years of experience meets the 2-year bar. Biggest gap: SQL.",
+    "provider": "mock-deterministic"
+  },
+  "/v1/skill-gap": {
+    "matchedSkills": [
+      "Python"
+    ],
+    "missingRequired": [
+      "SQL"
+    ],
+    "missingPreferred": [
+      "AWS"
+    ],
+    "recommendations": [
+      {
+        "skill": "SQL",
+        "title": "Improve SQL",
+        "description": "Practise window functions and joins",
+        "priority": "High Priority",
+        "duration": "3 weeks",
+        "durationIsEstimate": true
+      },
+      {
+        "skill": "AWS",
+        "title": "Improve AWS",
+        "description": "Complete a hands-on project that uses this skill",
+        "priority": "Low Priority",
+        "duration": "1 week",
+        "durationIsEstimate": true
+      }
+    ],
+    "provider": "mock-deterministic"
+  },
+  "/v1/readiness": {
+    "overallScore": 50,
+    "level": "Developing",
+    "skills": [
+      {
+        "name": "Python",
+        "level": "Strong",
+        "score": 90,
+        "scoreBasis": "level-mapped"
+      },
+      {
+        "name": "SQL",
+        "level": "Needs improvement",
+        "score": 35,
+        "scoreBasis": "level-mapped"
+      }
+    ],
+    "strongSkills": [
+      "Python"
+    ],
+    "missingSkills": [
+      "SQL"
+    ],
+    "recommendations": [
+      {
+        "skill": "SQL",
+        "title": "Improve SQL",
+        "description": "Practise window functions and joins",
+        "priority": "High Priority",
+        "duration": "3 weeks",
+        "durationIsEstimate": true
+      }
+    ],
+    "basedOnJobs": 1,
+    "targetJobId": "sample-1",
+    "provider": "mock-deterministic"
+  },
+  "/v1/simulate": {
+    "before": {
+      "score": 50,
+      "matchLevel": "Needs Improvement",
+      "readinessLevel": "Developing",
+      "requiredCoverage": 50,
+      "requiredMatched": [
+        "Python"
+      ],
+      "requiredMissing": [
+        "SQL"
+      ],
+      "preferredMatched": [],
+      "preferredMissing": [
+        "AWS"
+      ],
+      "experienceMet": true,
+      "explanation": "You cover 1 of 2 required skills and none of the preferred ones. 2 years of experience meets the 2-year bar. Biggest gap: SQL.",
+      "provider": "mock-deterministic"
+    },
+    "after": {
+      "score": 85,
+      "matchLevel": "Strong Match",
+      "readinessLevel": "Ready now",
+      "requiredCoverage": 100,
+      "requiredMatched": [
+        "Python",
+        "SQL"
+      ],
+      "requiredMissing": [],
+      "preferredMatched": [],
+      "preferredMissing": [
+        "AWS"
+      ],
+      "experienceMet": true,
+      "explanation": "You cover 2 of 2 required skills and none of the preferred ones. 2 years of experience meets the 2-year bar. No required-skill gaps.",
+      "provider": "mock-deterministic"
+    },
+    "delta": 35,
+    "skillsAdded": [
+      "SQL"
+    ],
+    "skillsRemoved": [],
+    "suggestions": [
+      {
+        "skill": "AWS",
+        "type": "add-if-true",
+        "text": "If you genuinely have experience with AWS, mention it with a concrete project or role where you used it. Do not add skills you do not have."
+      }
+    ],
+    "provider": "mock-deterministic"
+  }
+}
