@@ -1,0 +1,22 @@
+recruiter email verification passed
+Hands-free conversation passed recruiter
+recruiter register passed
+candidate email verification passed
+Hands-free conversation passed candidate
+candidate register passed
+Voice feedback and conversational Python search passed
+Multi-skill search, remote, fresher, city and clear passed
+City follow-up retained Python, bypassed model twice
+Experience saved across reload and fit refreshed
+Five rounds, voice edit and report sharing passed
+Scan, share and Pip passed
+Recruiter access and revocation passed
+Shortlist visible
+Application fit and skill follow-up after empty city search passed
+Timeline, inbox, alert and contextual application help passed
+Simulation passed
+Hands-free conversation passed candidate
+candidate login passed
+Hands-free conversation passed recruiter
+recruiter login passed
+Home links passed

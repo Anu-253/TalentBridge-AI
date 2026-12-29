@@ -1,0 +1,2 @@
+# Hands-free Pip
+Open Ask Pip and select Talk to Pip with an empty message box. Allow speech access in Chrome. Each finished phrase goes to the existing chat automatically. Replies play aloud and listening resumes. Use headphones for privacy. Browser speech services may process audio online even with local Ollama. Say “stop” while listening or click End voice at any time. Switching tabs or closing Pip stops the session. Silence or a recognition error ends it too. The small microphone still allows editing before sending. Project Defense retains review-before-submit dictation.

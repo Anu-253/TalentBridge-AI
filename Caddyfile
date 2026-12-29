@@ -1,0 +1,6 @@
+{$SITE_HOST} {
+    redir / /portal/ 302
+    reverse_proxy portal:8000 {
+        header_up X-Forwarded-For {remote_host}
+    }
+}

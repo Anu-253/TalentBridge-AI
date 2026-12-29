@@ -1,0 +1,23 @@
+.passport,.evidence{display:grid;gap:14px;min-width:0;overflow-wrap:anywhere}
+.passport .inspector{background:linear-gradient(115deg,#e3f6ee,#f8fbff);padding:clamp(18px,3vw,36px)}
+.inspector small,.proofgrid strong{display:flex;align-items:center;gap:8px}
+.inspector form{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin:20px 0}
+.inspector label{flex:1 1 270px;min-width:0}
+.inspector input{width:100%;margin-top:7px}
+.proofgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:10px}
+.proofgrid a,.coach{padding:15px;border:1px solid #71989355;border-radius:14px;text-decoration:none;background:#65baa411}
+.proofgrid a:hover{border-color:#409884}
+.proofgrid small{display:block;margin-top:6px;opacity:.85}
+.coach p{margin:6px 0}
+.proofview{margin:18px 0}
+.proofview summary,.passport summary{font-weight:600;cursor:pointer;padding:10px 0}
+.proofview .row,.proofview .evidence{padding:14px 0;border-top:1px solid #81969655}
+.passport article{min-width:0}
+html[data-theme=dark] .passport .inspector{background:linear-gradient(120deg,#163e43,#182c39)!important}
+
+.portal .passport .evidence {grid-template-columns:minmax(0,1fr);gap:16px}
+.portal .passport .evidence > :is(h3,p) {margin:0}
+.portal .proofgrid a {min-width:0;overflow-wrap:anywhere}
+.portal .proofgrid a small {font-size:13px;font-weight:450;letter-spacing:normal;text-transform:none}
+.portal .passport .coach p {margin:6px 0 0}
+.portal .passport .coach,.portal .passport .proofgrid a {padding:16px}

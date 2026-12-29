@@ -1,0 +1,96 @@
+name: TalentBridge CI
+on:
+  push:
+    branches: [main, 'ci/**']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: talentbridge-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Identify the project version
+        id: layout
+        run: |
+          if [[ -d backend || -d frontend ]]; then
+            for file in backend/requirements-dev.txt frontend/package-lock.json backend/Dockerfile backend/tests/test_ml_core.py backend/tests/test_agents.py; do
+              test -s "$file" || { echo "::error::Missing $file"; exit 1; }
+            done
+            echo "full=true" >> "$GITHUB_OUTPUT"
+          elif [[ -s ui-prototype/index.html ]]; then
+            echo "full=false" >> "$GITHUB_OUTPUT"
+            echo "Prototype only. Backend, ML, Pip, Vite and Docker checks require the full release at the repository root." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "::error::No recognized TalentBridge project at the repository root."
+            exit 1
+          fi
+
+      - name: Validate prototype HTML and inline JavaScript syntax
+        if: steps.layout.outputs.full == 'false'
+        run: |
+          node <<'JS'
+          const fs = require('node:fs');
+          const vm = require('node:vm');
+          const page = fs.readFileSync('ui-prototype/index.html', 'utf8');
+          for (const tag of ['html','title','body']) {
+            if (!page.includes('<'+tag) || !page.includes('</'+tag+'>')) throw Error('Missing '+tag);
+          }
+          const scripts = [...page.matchAll(/<script>([\s\S]*?)<\/script>/gi)];
+          if (!scripts.length) throw Error('Missing prototype script');
+          for (const [,source] of scripts) new vm.Script(source);
+          JS
+
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        if: steps.layout.outputs.full == 'true'
+        with:
+          python-version: '3.12'
+
+      - name: Run isolated API, security, ML and Pip tests
+        if: steps.layout.outputs.full == 'true'
+        working-directory: backend
+        env:
+          TB_ALLOW_REAL_TEST_DB: 'no'
+          TEST_MONGODB_URI: ''
+        run: |
+          python -m pip install -r requirements-dev.txt
+          python -m pytest -q --disable-warnings --junitxml=../results.xml
+
+      - name: Save test results
+        if: always() && steps.layout.outputs.full == 'true' && hashFiles('results.xml') != ''
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: talentbridge-tests
+          path: results.xml
+          retention-days: 7
+
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        if: steps.layout.outputs.full == 'true'
+        with:
+          node-version: '24'
+          package-manager-cache: false
+
+      - name: Build React and verify all three portal pages
+        if: steps.layout.outputs.full == 'true'
+        working-directory: frontend
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+          for page in index dashboard workspace; do test -s "../backend/web/$page.html"; done
+
+      - name: Build Docker image without publishing
+        if: steps.layout.outputs.full == 'true'
+        run: docker build -t talentbridge:ci ./backend
+
