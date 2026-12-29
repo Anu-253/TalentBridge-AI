@@ -1,0 +1,41 @@
+name: talentbridge-cloud
+services:
+  portal:
+    build: ./backend
+    restart: unless-stopped
+    init: true
+    ports: ["127.0.0.1:8127:8000"]
+    env_file: ./backend/.env
+    environment:
+      ENVIRONMENT: atlas
+      AI_PROVIDER: ml
+      GROQ_ENABLED: "false"
+      AGENT_PLANNER: "false"
+      PIP_LOCAL: "true"
+      UPLOAD_DIR: /srv/uploads
+      TB_DOCKER_DESKTOP: "1"
+    volumes: ["resumes:/srv/uploads"]
+    depends_on: [ollama]
+  ollama:
+    image: ollama/ollama:latest
+    restart: unless-stopped
+    volumes: ["models:/root/.ollama"]
+    networks:
+      default:
+        aliases: [host.docker.internal]
+  gateway:
+    profiles: [public]
+    image: caddy:2
+    restart: unless-stopped
+    depends_on:
+      portal:
+        condition: service_healthy
+    ports: ["80:80", "443:443"]
+    environment:
+      SITE_HOST: "${SITE_HOST:-localhost}"
+    volumes: ["./Caddyfile:/etc/caddy/Caddyfile:ro", "certs:/data", "config:/config"]
+volumes:
+  resumes:
+  models:
+  certs:
+  config:

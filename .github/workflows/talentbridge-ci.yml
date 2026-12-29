@@ -93,3 +93,4 @@ jobs:
       - name: Build Docker image without publishing
         if: steps.layout.outputs.full == 'true'
         run: docker build -t talentbridge:ci ./backend
+

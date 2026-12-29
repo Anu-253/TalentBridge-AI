@@ -1,0 +1,21 @@
+name: talentbridge-atlas
+services:
+  portal:
+    build: ./backend
+    ports:
+      - "127.0.0.1:8127:8000"
+    env_file:
+      - ./backend/.env
+    environment:
+      ENVIRONMENT: atlas
+      AI_PROVIDER: ml
+      GROQ_ENABLED: "false"
+      AGENT_PLANNER: "false"
+      PIP_LOCAL: "${TB_PIP_LOCAL:-true}"
+      UPLOAD_DIR: /srv/uploads
+      TB_DOCKER_DESKTOP: "1"
+    volumes:
+      - resumes:/srv/uploads
+    init: true
+volumes:
+  resumes:

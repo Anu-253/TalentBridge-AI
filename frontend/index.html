@@ -1,0 +1,406 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>TalentBridge AI · Careers</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf9f6;color:#171814;font:16px/1.5 Arial,sans-serif}a,button{color:inherit;text-decoration:none;cursor:pointer}button,input{font:inherit;background:none;border:0}a:hover,button:hover{opacity:.72}header,footer,nav,.row,.brand,.actions{display:flex;align-items:center;justify-content:space-between;gap:22px}header,footer{margin:auto;width:90%;height:80px;border-bottom:1px solid #dadad4;font-size:14px}footer{border-top:1px solid #dadad4;border-bottom:none;color:#62635d}.brand{gap:10px;font-weight:700;font-size:22px;letter-spacing:-1px}.brand:before{content:'';width:37px;height:22px;background:currentColor;clip-path:polygon(0 44%,47% 0,47% 56%,0 100%,0 44%,53% 0,100% 44%,100% 100%,53% 56%,53% 0)}sup{font-size:11px;letter-spacing:0}nav{gap:34px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:22px;border:1px solid #22231f;padding:0 23px;height:49px;border-radius:8px;font-size:15px;font-weight:600}.dark{background:#171814;color:white}header .btn{height:39px;font-size:14px;padding:0 18px}.hero{text-align:center;position:relative;isolation:isolate;padding:clamp(70px,10vh,120px) 16px 160px;overflow:hidden}.art{position:absolute;bottom:-1px;left:0;width:100%;height:275px;z-index:-1}h1,h2,h3,p{margin:0}h1,h2{font-weight:500;letter-spacing:-.065em;line-height:1.03;font-size:clamp(55px,7.25vw,112px)}i{font-family:Georgia,serif;font-weight:400;letter-spacing:-.065em}p{color:#60615b;line-height:1.6}.hero p{max-width:515px;margin:26px auto 31px;font-size:18px}.actions{justify-content:center;gap:14px}.eyebrow{font:11px monospace;letter-spacing:1.7px;text-transform:uppercase;margin-bottom:24px;display:block}.down{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);font-size:13px}.band{background:#eeeee8;padding:78px 8%;display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center}h2{font-size:clamp(40px,4.6vw,78px)}.band p{max-width:425px;margin:22px 0}.sample{background:#fff;border:1px solid #dadbd3;padding:32px;border-radius:16px;box-shadow:0 12px 35px #28281c08}.sample h3,h3{font-size:24px;letter-spacing:-1px;font-weight:500}.sample strong{font:italic 45px Georgia}.bar{height:6px;background:#eee;margin:20px 0 28px}.bar:before{content:'';display:block;width:80%;height:100%;background:#222}.sample p{margin:10px 0;font-size:15px}.steps{padding:85px 8%}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5%;margin-top:48px}.grid article{border-top:1px solid #bbb;padding:24px 0}.grid p{margin-top:12px}.auth{display:grid;grid-template-columns:46% 54%;min-height:calc(100svh - 80px)}aside{background:#eeeee8;position:relative;isolation:isolate;overflow:hidden;padding:0 12%;display:flex;flex-direction:column;justify-content:center;padding-bottom:100px}aside h2{font-size:clamp(46px,5.3vw,90px)}aside p{max-width:350px;margin-top:22px}aside .art{height:32%}.pane{align-self:center;width:min(410px,86%);margin:32px auto}.pane h1{font-size:38px;letter-spacing:-1.9px}.pane p{font-size:14px;margin:10px 0 20px}.pane a{text-decoration:underline;text-underline-offset:3px;color:#171814;font-weight:600}label{display:block;font-size:14px;font-weight:500;margin-bottom:13px}input{width:100%;border:1px solid #cecec8;padding:0 13px;height:45px;border-radius:7px;background:white;font-size:15px}label span{display:block;position:relative;margin-top:5px}label button{position:absolute;right:5px;top:0;height:100%;font-size:12px}input[type=password],input[name=pass]{padding-right:60px}.pane .btn{width:100%;margin:6px 0 12px}.note{font-size:12px;text-align:center;color:#666}.pane .eyebrow{margin-bottom:14px}.role{display:block;text-align:center;font-size:13px;margin-top:16px}
+@media(max-width:780px){header{height:68px}nav>a:first-child,aside{display:none}nav{gap:10px}.brand{font-size:18px;gap:6px}.brand:before{width:27px;height:17px}.auth,.grid,.band{display:block}.pane{margin:45px auto}.sample{margin-top:36px}.hero{padding-top:85px}.hero h1{font-size:8.9vw}.hero p{font-size:16px;max-width:340px}.art{height:148px}.actions{flex-direction:column}.actions a{width:230px}.band,.steps{padding:48px 6%}footer{font-size:12px}.pane h1{font-size:34px}header .btn{padding:0 11px;gap:8px}}
+.float b{display:grid;text-align:left;font-weight:600}.float b small{font-size:11px;font-weight:400;color:#534e67}
+.motionToggle{font-size:12px;color:#514d64;padding:8px 12px;border-radius:24px;background:#ffffff95}
+.hero .motionToggle{position:absolute;right:4%;bottom:38px}
+aside .motionToggle{margin-top:14px;align-self:flex-start}
+.still .float span,.still .glass{animation-play-state:paused!important}
+@media(prefers-reduced-motion:no-preference){aside .glass{animation:pipFloat 6s ease-in-out infinite}@keyframes pipFloat{50%{translate:0 -8px}}}
+@media(max-width:780px){.hero .motionToggle{bottom:16px;right:5%}.hero .down{left:22%}.hero .float,.hero .float.second{bottom:68px}.float b{font-size:10px}.float b small{font-size:9px}}
+body{color:#172a36;background:#f5f8f9;font-family:Inter,system-ui,sans-serif}
+.hero h1{font-size:clamp(38px,5.35vw,78px);font-weight:540;letter-spacing:-.055em;line-height:1.09}
+.hero h1 i,aside h1 i{color:#166966}
+.hero>p{font-size:17px;max-width:520px}
+aside h1,.auth aside h1{font-size:clamp(36px,4.4vw,66px);line-height:1.08}
+.auth h2,.band h2{font-size:clamp(28px,3vw,44px);line-height:1.12}
+.auth input{font-size:14px;padding-block:12px}
+.btn.dark,.auth button.btn{background:#153846;color:white}
+@media(max-width:560px){.hero h1{font-size:clamp(29px,7.6vw,39px)}.hero>p{font-size:15px}}
+</style>
+<style>
+body{background:#f8f8f6;color:#171721}
+header{position:relative;z-index:3}body:before{content:"";position:absolute;inset:0 0 auto;height:840px;background:radial-gradient(ellipse 50% 65% at 9% 60%,#d0cbff,transparent),radial-gradient(ellipse 55% 67% at 97% 57%,#bde6dd,transparent),linear-gradient(#faf9fb,#efeff8);z-index:-3}
+.hero{padding-bottom:180px}.art{stroke:#484561;opacity:.73;transition:transform .4s ease-out;transform:translateY(var(--wave,0px)) rotateX(var(--bend,0deg));transform-origin:bottom}.btn{transition:transform .2s,box-shadow .2s;background:#ffffff66;backdrop-filter:blur(14px)}.btn.dark{background:#191920}.btn:hover{transform:perspective(440px) translateY(-4px) rotateX(7deg);box-shadow:0 12px 22px #23214d22;opacity:1}.down{padding:8px 18px;border-radius:25px;background:#ffffff91;backdrop-filter:blur(12px)}
+.band{background:linear-gradient(125deg,#eeeef6,#e4f2ed);padding:65px 8%}.sample,.glass{background:linear-gradient(130deg,#ffffffcc,#ffffff68);backdrop-filter:blur(19px);border:1px solid #fff;border-radius:20px;box-shadow:0 24px 55px #25264014,inset 1px 1px #fff;transform:perspective(950px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .24s ease-out;position:relative}.sample:after,.glass:after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at var(--x) var(--y),#fff8,transparent 45%);opacity:.5}.sample strong{color:#464174}
+.tabs{display:flex;gap:4px;background:#eaeaf0;padding:5px;border-radius:30px;width:fit-content;margin:28px 0}.tabs button{border-radius:26px;padding:10px 21px;font-size:14px}.tabs [aria-pressed=true]{background:#1a1a22;color:white}.grid{margin-top:24px}.grid article{border-color:#a7a4b9}.steps{background:linear-gradient(160deg,#fafaf9,#f2f0fa)}.steps .btn{margin-top:18px}
+.auth{grid-template-columns:50% 50%;background:#f9f9fa}aside{padding:50px 10%;justify-content:center;background:radial-gradient(ellipse at 22% 78%,#bbb6fa,transparent 67%),linear-gradient(135deg,#edeefa,#d9e7f3);gap:0}aside.rec{background:radial-gradient(ellipse at 80% 65%,#9dd9c7,transparent 65%),linear-gradient(145deg,#e5f5ee,#e5e5fa)}aside h2{font-size:clamp(54px,6.65vw,118px);line-height:.99}aside p{margin:17px 0 0;font-size:16px;max-width:400px}aside .art{height:42%;opacity:.5}aside .eyebrow{margin-bottom:17px}.glass{width:95%;max-width:465px;padding:22px 24px;margin:36px 0 0;transform:perspective(900px) rotateX(var(--rx,2deg)) rotateY(var(--ry,-5deg)) rotateZ(-2deg)}.rec .glass{transform:perspective(900px) rotateX(var(--rx,2deg)) rotateY(var(--ry,5deg)) rotateZ(2deg)}.glass h3{font-size:21px}.glass small{font:11px monospace;letter-spacing:1px;text-transform:uppercase}.glass .row{gap:12px}.ring{background:conic-gradient(#5349a3 80%,#dcd9ee 0);border-radius:50%;padding:5px}.ring b{display:grid;place-items:center;border-radius:50%;background:#f2f1ff;width:57px;height:57px;font-size:18px}.chip{display:inline-block;padding:5px 10px;background:#ffffff99;border-radius:8px;font-size:13px;margin:12px 5px 0 0}.person{border-top:1px solid #26363924;padding-top:10px;margin-top:10px;font-size:14px}.person b{background:#c6eadf;padding:4px 9px;border-radius:7px;font-size:12px}.pane{margin:25px auto}.pane h1{font-weight:550}header{border:0}
+@media(max-width:780px){.auth{display:block}aside{display:block;padding:26px 7% 33px}aside h2{font-size:9vw}aside h2 br{display:none}aside p,aside>.eyebrow{display:none}.glass{margin:18px auto 0;padding:12px 16px;width:100%}.glass h3{font-size:18px}.pane{margin:0 auto;padding:32px 0}.tabs button{padding:9px 14px}.hero{padding-bottom:148px}.hero p{font-size:15px}.sample{padding:21px}.sample .row{gap:7px}.sample h3{font-size:20px}.sample strong{font-size:34px}.down{bottom:32px}.steps{padding:42px 6%}}
+@media(prefers-reduced-motion:reduce){.glass,.rec .glass,.sample,.btn,.art{transform:none!important;transition:none}}
+.float b{display:grid;text-align:left;font-weight:600}.float b small{font-size:11px;font-weight:400;color:#534e67}
+.motionToggle{font-size:12px;color:#514d64;padding:8px 12px;border-radius:24px;background:#ffffff95}
+.hero .motionToggle{position:absolute;right:4%;bottom:38px}
+aside .motionToggle{margin-top:14px;align-self:flex-start}
+.still .float span,.still .glass{animation-play-state:paused!important}
+@media(prefers-reduced-motion:no-preference){aside .glass{animation:pipFloat 6s ease-in-out infinite}@keyframes pipFloat{50%{translate:0 -8px}}}
+@media(max-width:780px){.hero .motionToggle{bottom:16px;right:5%}.hero .down{left:22%}.hero .float,.hero .float.second{bottom:68px}.float b{font-size:10px}.float b small{font-size:9px}}
+body{color:#172a36;background:#f5f8f9;font-family:Inter,system-ui,sans-serif}
+.hero h1{font-size:clamp(38px,5.35vw,78px);font-weight:540;letter-spacing:-.055em;line-height:1.09}
+.hero h1 i,aside h1 i{color:#166966}
+.hero>p{font-size:17px;max-width:520px}
+aside h1,.auth aside h1{font-size:clamp(36px,4.4vw,66px);line-height:1.08}
+.auth h2,.band h2{font-size:clamp(28px,3vw,44px);line-height:1.12}
+.auth input{font-size:14px;padding-block:12px}
+.btn.dark,.auth button.btn{background:#153846;color:white}
+@media(max-width:560px){.hero h1{font-size:clamp(29px,7.6vw,39px)}.hero>p{font-size:15px}}
+</style>
+<style>
+.hero{perspective:1100px}
+.float{position:absolute;left:5%;bottom:26%;animation:arrive 1.25s cubic-bezier(.16,.8,.3,1) backwards;z-index:-1}
+.float.second{left:auto;right:5%;bottom:22%;animation-delay:.18s}
+.float span{display:flex;gap:10px;align-items:center;padding:13px 18px;border:1px solid #fffe;border-radius:15px;background:linear-gradient(135deg,#fffc,#ffffff55);box-shadow:0 20px 36px #29205020,inset 0 2px 3px white;backdrop-filter:blur(12px);font-size:14px;letter-spacing:-.3px;animation:drift 5s ease-in-out infinite;--angle:-9deg}
+.second span{--angle:8deg;animation-delay:-2s}
+.float svg{width:26px;height:26px;stroke:#574994;fill:none;stroke-width:1.6}.second svg{stroke:#25665b}
+@keyframes arrive{from{transform:translateY(65px) rotateY(85deg) scale(.6);opacity:0}}
+@keyframes drift{0%,100%{transform:perspective(500px) rotateZ(var(--angle)) rotateY(-9deg)}50%{transform:perspective(500px) translateY(-16px) rotateZ(var(--angle)) rotateY(9deg)}}
+@keyframes lift{from{opacity:0;translate:0 42px;rotate:x 24deg}}
+.hero h1{animation:lift .85s ease-out}
+.band{overflow:hidden;grid-template-columns: .94fr 1.06fr;gap:6%}
+.deck{min-width:0;max-width:525px;margin:30px auto 0;width:100%}
+.stack{display:grid;perspective:1200px;isolation:isolate}
+.stack .sample{grid-area:1/1;min-width:0;pointer-events:none;user-select:none;background:linear-gradient(135deg,#fffffffa,var(--tint));box-shadow:0 18px 36px #34324d17;transform-origin:50% 90%;padding:clamp(18px,2.1vw,32px)}
+.stack .sample:nth-child(1){z-index:3;pointer-events:auto;touch-action:pan-y;cursor:grab;transform:translateX(var(--dx,0px)) rotateZ(var(--rz,0deg)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.stack .sample:nth-child(2){transform:translate(4%,-23px) rotate(4deg) scale(.96);z-index:2}
+.stack .sample:nth-child(3){transform:translate(-4%,-37px) rotate(-4deg) scale(.92);z-index:1}
+.stack .sample.drag{cursor:grabbing;transition:none}
+.stack .bar:before{width:var(--score);background:var(--accent)}.stack strong{color:var(--accent)}.stack .eyebrow{letter-spacing:1.1px}
+.controls{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:25px;font-size:13px;color:#454555}
+.controls button{border:1px solid #2223;width:42px;height:42px;border-radius:50%;background:#fff9;font-size:20px}.controls button:hover{background:#161620;color:white;opacity:1}
+@media(max-width:1050px){.float{left:3%;bottom:14%}.float.second{right:3%;bottom:11%}.float span{font-size:12px;padding:10px}.band{padding-inline:6%}}
+@media(max-width:780px){.deck{margin-top:72px}.float,.float.second{bottom:10%}.float span{font-size:11px;padding:7px;gap:4px}.float svg{width:18px;height:18px}.hero{padding-bottom:180px}.down{bottom:18px}.stack .sample h3{font-size:20px}.stack strong{font-size:34px}.stack .row{gap:5px}.controls{gap:10px}.stack .eyebrow{font-size:10px}.stack .sample p{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.float,.float span,.hero h1{animation:none}.stack .sample:not(:first-child){visibility:hidden}}
+.float b{display:grid;text-align:left;font-weight:600}.float b small{font-size:11px;font-weight:400;color:#534e67}
+.motionToggle{font-size:12px;color:#514d64;padding:8px 12px;border-radius:24px;background:#ffffff95}
+.hero .motionToggle{position:absolute;right:4%;bottom:38px}
+aside .motionToggle{margin-top:14px;align-self:flex-start}
+.still .float span,.still .glass{animation-play-state:paused!important}
+@media(prefers-reduced-motion:no-preference){aside .glass{animation:pipFloat 6s ease-in-out infinite}@keyframes pipFloat{50%{translate:0 -8px}}}
+@media(max-width:780px){.hero .motionToggle{bottom:16px;right:5%}.hero .down{left:22%}.hero .float,.hero .float.second{bottom:68px}.float b{font-size:10px}.float b small{font-size:9px}}
+body{color:#172a36;background:#f5f8f9;font-family:Inter,system-ui,sans-serif}
+.hero h1{font-size:clamp(38px,5.35vw,78px);font-weight:540;letter-spacing:-.055em;line-height:1.09}
+.hero h1 i,aside h1 i{color:#166966}
+.hero>p{font-size:17px;max-width:520px}
+aside h1,.auth aside h1{font-size:clamp(36px,4.4vw,66px);line-height:1.08}
+.auth h2,.band h2{font-size:clamp(28px,3vw,44px);line-height:1.12}
+.auth input{font-size:14px;padding-block:12px}
+.btn.dark,.auth button.btn{background:#153846;color:white}
+@media(max-width:560px){.hero h1{font-size:clamp(29px,7.6vw,39px)}.hero>p{font-size:15px}}
+
+.auth aside h2{font:550 clamp(30px,3.05vw,52px)/1.18 system-ui,sans-serif;letter-spacing:-.045em;margin:18px 0 0;text-wrap:balance}
+.auth aside h2 i{font:italic 1.06em/1.2 Georgia,serif;letter-spacing:-.04em;color:#205c5c;white-space:nowrap}
+.auth aside p{margin:14px 0 0;max-width:35ch;font:400 16px/1.65 system-ui,sans-serif;letter-spacing:normal;color:#35495a;text-wrap:balance}
+.auth aside .glass{margin-top:44px}
+.auth aside .eyebrow{letter-spacing:.16em;font-size:11px}
+.auth .pane h1{letter-spacing:-.045em;line-height:1.18}
+.flowline{position:absolute;bottom:0;left:0;width:100%;height:120px;pointer-events:none;z-index:-1;overflow:visible}
+.flowline g{transform-origin:center;animation:floatLine 8s ease-in-out infinite}
+.flowline .glint{stroke-dasharray:2 98;animation:travel 12s linear infinite}
+@keyframes floatLine{50%{transform:translateY(-10px) scaleY(.88)}}
+@keyframes travel{to{stroke-dashoffset:-100}}
+@media(max-width:780px){.hero .down{left:50%}.flowline{height:65px}.auth aside h2{margin-top:10px;font-size:clamp(25px,6.7vw,34px)}.auth aside p{font-size:14px;margin-top:9px}.auth aside .glass{margin-top:22px}}
+@media(prefers-reduced-motion:reduce){.flowline g,.flowline .glint{animation:none}}
+
+.bridgeStory{background:#123840;color:#f6fcfb;padding:clamp(48px,7vw,110px) 8%;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6vw}
+.bridgeStory h2,.bridgeEnd h2{font:500 clamp(30px,3.6vw,54px)/1.1 system-ui;letter-spacing:-.045em;margin:20px 0}
+.bridgeStory h2 i,.bridgeEnd h2 i{font-family:Georgia,serif}
+.bridgeStory p{color:#d0e3e5;max-width:46ch;line-height:1.7}
+.bridgeStory .eyebrow{color:#a5e9d7}
+.bridgeStory button{font-size:14px;border:1px solid #ffffff42;border-radius:30px;padding:10px 15px;margin:10px 5px 0 0}
+.bridgeStory button[aria-pressed=true]{background:#c1f2e3;color:#123840}
+.pipExample{background:linear-gradient(145deg,#fff,#ebf6f4);border-radius:24px;padding:clamp(20px,3vw,42px);color:#17373e;box-shadow:0 24px 60px #001a2240}
+.pipExample strong{font-size:14px}
+.pipExample p{padding:16px 20px;border-radius:18px 18px 18px 4px;line-height:1.55;font-size:15px;background:white;color:#17373e;border:1px solid #dae8e7}
+.pipExample p:first-child{margin:26px 0 18px auto;width:fit-content;background:#cfeee6;border-radius:18px 18px 4px 18px}
+.bridgeEnd{padding:clamp(48px,6vw,96px) 8%;max-width:1200px;margin:auto}
+.bridgeEnd details{border-bottom:1px solid #cad9dd;padding:20px 0}
+.bridgeEnd summary{font-weight:550;cursor:pointer}
+.bridgeEnd details p{line-height:1.7;max-width:72ch;color:#455965}
+.bridgeEnd .actions{margin:40px 0 0;justify-content:flex-start}
+@media(max-width:780px){.bridgeStory{grid-template-columns:1fr}.bridgeEnd .actions{flex-wrap:wrap}}
+</style>
+<script type="module" src="/src/mode.js"></script>
+<style>.recovery{width:min(90%,430px);margin:6vh auto;padding-bottom:48px}.recovery h1{font-size:32px;letter-spacing:-1px;line-height:1.2}.recovery p{margin:20px 0;font-size:15px}.recovery input{display:block;border:1px solid #abbcc1;border-radius:10px;width:100%;padding:12px;margin:6px 0 16px}.recovery label,.forgot{font-size:14px}.recovery .btn{width:100%}.recovery form[hidden]{display:none}.forgot{display:block;text-align:right;text-decoration:underline;margin:8px 0 14px}</style></head><body><div id="root"></div>
+<script>
+const brand='<a class="brand" href="#home"><span>TalentBridge<sup> AI</sup></span></a>';
+function art(){let paths='';for(let j=0;j<43;j++){paths+='<path d="M-10 '+(40+j*5.5)+' C 200 '+(-105+j*11)+' 270 '+(355-j*2)+' 600 '+(285+j*2)+' S 984 '+(-115+j*10)+' 1210 '+(57+j*4.5)+'"/>'}return '<svg class="art" viewBox="0 0 1200 275" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="#484941" stroke-width=".75">'+paths+'</svg>'}
+const actions='<div class="actions"><a class="btn dark" href="#candidate-login">I’m a candidate <span>→</span></a><a class="btn" href="#recruiter-login">I’m a recruiter <span>→</span></a></div>';
+function view(c){
+ const parts=c?[['Choose a role','Upload your résumé and choose a job that interests you.'],['Find the gaps','Check which skills match and try honest edits to your résumé before applying.'],['Track your application','Apply to the job and follow your status as the recruiter reviews it.']]:[['Post a job','Describe the role and choose the skills you want to see in applications.'],['Compare applicants','Review applicants side by side. Check which requirements have evidence in each résumé.'],['Build your shortlist','Choose whom to move forward and update each applicant’s status.']]
+ return '<h2>'+(c?'From résumé to <i>application.</i>':'From job post to <i>shortlist.</i>')+'</h2><div class="grid">'+parts.map(([a,b],j)=>'<article><span class="eyebrow">0'+(j+1)+'</span><h3>'+a+'</h3><p>'+b+'</p></article>').join('')+'</div><a class="btn dark" href="#'+(c?'candidate':'recruiter')+'-register">'+(c?'Start exploring jobs':'Start hiring')+' →</a>'
+}
+function choose(i){document.querySelectorAll('.tabs button').forEach((a,j)=>a.setAttribute('aria-pressed',i===j));document.querySelector('#story').innerHTML=view(i===0)}
+function tile(c,n=0){
+ const [title,k,total,skills,gap,,tint,accent]=jobs[n],score=Math.round(k/total*100),pair=skills.split(', ')
+ return '<div class="glass" data-candidate="'+c+'">'+(c?
+ `<div class="row"><div><small>Sample match · ${k} of ${total} skills</small><h3>${title}</h3></div><div class="ring" style="background:conic-gradient(${accent} ${score}%,#dcd9ee 0)"><b>${score}%</b></div></div><span class="chip">✓ ${pair[0]}</span><span class="chip">✓ ${pair[1]}</span><span class="chip">Next · ${gap}</span>`:
+ `<small>Sample shortlist · ${total} applicants</small><h3>${title}</h3><div class="row person">Asha R. · ${pair[0]} <b>Shortlisted</b></div><div class="row person">Dev M. · ${pair[1]} <b>In review</b></div>`)+'</div>'
+}
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.addEventListener('pointermove',e=>{
+ if(calm||e.pointerType==='touch')return;
+ const area=e.target.closest('.hero,aside,.sample');
+ if(!area)return;
+ const rect=area.getBoundingClientRect(),x=(e.clientX-rect.left)/rect.width,y=(e.clientY-rect.top)/rect.height;
+ const el=area.querySelector('.glass')||area;
+ Object.entries({rx:(.5-y)*14+'deg',ry:(x-.5)*19+'deg',x:x*100+'%',y:y*100+'%'}).forEach(([k,v])=>el.style.setProperty('--'+k,v));
+ area.style.setProperty('--wave',(x-.5)*24+'px');area.style.setProperty('--bend',(y-.5)*34+'deg')
+})
+document.addEventListener('pointerout',e=>{const a=e.target.closest('.hero,aside,.sample');if(a&&!a.contains(e.relatedTarget)){if(!a.matches('.sample'))a.removeAttribute('style');else ['--rx','--ry','--x','--y'].forEach(k=>a.style.removeProperty(k));a.querySelector('.glass')?.removeAttribute('style')}})
+const jobs=[
+['Data Engineer',4,5,'Python, SQL, Git, MongoDB','Airflow','Build a scheduled pipeline in Airflow and document how it handles failed runs.','#e7e3ff','#534994'],
+['AI Engineer',5,6,'Python, PyTorch, NLP, Git, SQL','Model deployment','Serve a trained model through FastAPI and measure its response time.','#d6f4ec','#226555'],
+['Frontend Developer',3,4,'React, CSS, JavaScript','Accessibility testing','Test a sign-up form with a keyboard and fix any unreachable controls.','#ffeadb','#924b31'],
+['Backend Developer',5,7,'Python, FastAPI, SQL, Git, Docker','Redis and queues','Move a slow task to a background worker and track its status with Redis.','#dfefff','#355e92'],
+['Data Analyst',3,5,'SQL, Excel, Tableau','Python and statistics','Use pandas to compare two groups and explain the difference in their averages.','#f6e1f3','#874574']
+]
+function cards(n){return [0,1,2].map(i=>{
+const [title,k,total,skills,gap,next,tint,accent]=jobs[(n+i)%jobs.length],score=Math.round(k/total*100)
+return `<article class="sample" aria-hidden="${i!==0}" style="--tint:${tint};--accent:${accent};--score:${score}%"><span class="eyebrow">Example · ${k} of ${total} skills matched</span><div class="row"><h3>${title}</h3><strong>${score}%</strong></div><div class="bar"></div><p>✓ &nbsp; ${skills}</p><p>○ &nbsp; To learn · ${gap}</p><hr style="border:0;border-top:1px solid #2222;margin:18px 0"><p>Next step · ${next}</p></article>`}).join('')}
+function countUp(node,target,prefix='',suffix='%'){
+ if(!node)return
+ const start=performance.now()
+ function tick(now){
+  if(!node.isConnected)return
+  const t=calm?1:Math.min(1,Math.max(0,(now-start)/1100))
+  node.textContent=prefix+Math.round(target*t)+suffix
+  if(t<1)requestAnimationFrame(tick)
+ }
+ requestAnimationFrame(tick)
+}
+let deckTimer;function setupDeck(){
+clearInterval(deckTimer);
+ clearInterval(window.pipTicker)
+ const chips=Array.from(document.querySelectorAll('.hero .float span'))
+ const glass=document.querySelector('[data-candidate]')
+ let idx=0
+ function swap(){
+   chips.forEach((el,k)=>{
+     const [name,a,b]=jobs[(idx+k)%jobs.length]
+     const icon=el.querySelector('svg')
+     el.replaceChildren(icon)
+     const label=document.createElement('b')
+     label.textContent=name
+     const stat=document.createElement('small')
+     stat.textContent='Sample · '+Math.round(a/b*100)+'%'
+     label.append(stat)
+     el.append(label);countUp(stat,Math.round(a/b*100),"Sample · ")
+     if(!calm)label.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:440})
+   })
+   if(glass){
+     const temp=document.createElement('div')
+     temp.innerHTML=tile(glass.dataset.candidate==='true',idx)
+     glass.innerHTML=temp.firstChild.innerHTML;countUp(glass.querySelector(".ring b"),Math.round(jobs[idx][1]/jobs[idx][2]*100))
+     if(!calm)glass.animate([{opacity:.35},{opacity:1}],{duration:500})
+   }
+ }
+ swap()
+ if(!calm&&(chips.length||glass)){
+   window.pipTicker=setInterval(()=>{
+     if(document.hidden||glass?.matches(':hover'))return
+     idx=(idx+1)%jobs.length;swap()
+   },4200)
+ }
+const deck=document.querySelector('.deck');if(!deck)return;
+const stack=deck.querySelector('.stack'),hint=deck.querySelector('.hint')
+let n=0,drag=null,busy=false;
+function turn(step,side=-step){
+ if(busy||drag)return;busy=true
+ const card=stack.firstElementChild
+ function finish(){n=(n+step+jobs.length)%jobs.length;stack.innerHTML=cards(n);countUp(stack.querySelector("strong"),Math.round(jobs[n][1]/jobs[n][2]*100));hint.textContent='Drag to explore · '+(n+1)+' / '+jobs.length;busy=false}
+ if(calm)return finish()
+ card.animate([{transform:getComputedStyle(card).transform,opacity:1},{transform:'translateX('+side*117+'%) translateY(-28px) rotate('+side*19+'deg)',opacity:0}],{duration:330,easing:'cubic-bezier(.3,.04,.6,1)',fill:'forwards'}).onfinish=finish
+}
+deck.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>turn(i?1:-1))
+if(!calm){
+ deckTimer=setInterval(()=>{
+  const r=stack.getBoundingClientRect()
+  if(!document.hidden&&r.bottom>100&&r.top<innerHeight-100&&!deck.matches(':hover')&&!deck.matches(':focus-within'))turn(1)
+ },6500)
+}
+deck.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();turn(e.key==='ArrowRight'?1:-1)}}
+stack.onpointerdown=e=>{
+ if(busy||drag||e.button!==0||!e.isPrimary)return
+ const card=stack.firstElementChild;drag={id:e.pointerId,start:e.clientX,card};stack.setPointerCapture(e.pointerId);card.classList.add('drag')
+}
+stack.onpointermove=e=>{
+ if(drag?.id!==e.pointerId)return
+ const d=e.clientX-drag.start;drag.card.style.setProperty('--dx',d+'px');drag.card.style.setProperty('--rz',d/18+'deg')
+}
+stack.onlostpointercapture=stack.onpointercancel=stack.onpointerup=e=>{
+ if(drag?.id!==e.pointerId)return;
+ const {start,card}=drag,d=e.clientX-start;drag=null;card.classList.remove('drag')
+ if(e.type==='pointerup'&&Math.abs(d)>Math.min(65,card.offsetWidth*.17))turn(1,Math.sign(d))
+ else ['--dx','--rz'].forEach(k=>card.style.removeProperty(k))
+}
+}
+function pipSample(rec){
+ document.querySelectorAll('.bridgeStory button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===rec)))
+ document.getElementById('sampleText').innerHTML=rec?
+ '<p>Which roles need a first review?</p><p>Three applications for Junior Data Engineer are waiting for you. Two more are already in review. Open Jobs to check each submission.</p>':
+ '<p>I know Python and SQL. What should I learn next?</p><p>This Data Engineer role also asks for Airflow. Try scheduling a Python script that loads a CSV into SQL, then test what happens when a run fails.</p>'
+}
+function home(){return `<header>${brand}<tb-theme></tb-theme><nav><a href="#features">Features</a><a href="#how">How it works</a><a class="btn dark" href="#candidate-login">Sign in ↗</a></nav></header>
+<main><section class="hero">${art()}<svg class="flowline" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="ribbon"><stop stop-color="#7464ba"/><stop offset=".5" stop-color="#6390a8"/><stop offset="1" stop-color="#14816e"/></linearGradient><path id="thread" pathLength="100" d="M-10 39 C250 185 432 10 720 98 C1010 170 1210 -50 1450 65"/></defs><g fill="none" stroke="url(#ribbon)"><use href="#thread" opacity=".64" stroke-width="1.6"/><use href="#thread" class="glint" stroke-width="3.6" stroke-linecap="round"/><path d="M-10 51 C240 167 460 9 720 100 C1040 162 1200 -32 1450 49" opacity=".32"/></g></svg><div class="float" aria-hidden="true"><span><svg viewBox="0 0 24 24"><path d="M12 2Q12 12 2 12Q12 12 12 22Q12 12 22 12Q12 12 12 2Z"/><path d="M20 1v6M17 4h6"/></svg>AI Engineer</span></div><div class="float second" aria-hidden="true"><span><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5M3 12a9 3 0 0 0 18 0"/></svg>Data Engineer</span></div><h1>Find the <i>right</i> job.<br>Find the <i>right</i> person.</h1><p>See where your skills fit, what to learn next, or why a candidate matches your open role.</p>${actions}<a class="down" href="#features">Explore ↓</a></section>
+<section class="band" id="features"><div><span class="eyebrow">01 / Skill matching</span><h2>Look beyond<br>the <i>score.</i></h2><p>See which skills a résumé demonstrates and which ones need a closer look. Candidates can plan their next step. Recruiters can ask better questions.</p><a href="#how">How it works ↓</a></div><div class="deck" role="region" aria-label="Sample job matches. Use left and right arrows to browse." tabindex="0"><div class="stack" aria-live="polite">${cards(0)}</div><div class="controls"><button aria-label="Previous role">←</button><span class="hint">Drag to explore · 1 / 5</span><button aria-label="Next role">→</button></div></div></section>
+<section class="steps" id="how"><span class="eyebrow">02 / How it works</span><div class="tabs"><button aria-pressed="true" onclick="choose(0)">For candidates</button><button aria-pressed="false" onclick="choose(1)">For recruiters</button></div><div id="story" aria-live="polite">${view(true)}</div></section>
+<section class="bridgeStory"><div><span class="eyebrow">03 / Meet Pip</span>
+<h2>One role, <i>two perspectives.</i></h2>
+<p>TalentBridge helps you compare the skills in a résumé with the requirements of a job. Ask Pip to explain a gap, find a suitable opening or check which applications still need attention.</p>
+<button aria-pressed="true" onclick="pipSample(0)">Candidate example</button><button aria-pressed="false" onclick="pipSample(1)">Recruiter example</button></div>
+<div class="pipExample"><strong>Pip &nbsp; / &nbsp; Sample conversation</strong><div id="sampleText" aria-live="polite"><p>I know Python and SQL. What should I learn next?</p><p>This Data Engineer role also asks for Airflow. Try scheduling a Python script that loads a CSV into SQL, then test what happens when a run fails.</p></div></div></section>
+<section class="bridgeEnd"><span class="eyebrow">04 / Common questions</span><h2>Before you <i>start.</i></h2>
+<details open><summary>What does a match percentage mean?</summary><p>It compares listed skills and experience with a job’s requirements. A missing skill may simply be absent from the profile. The score doesn’t predict your chances of getting hired.</p></details>
+<details><summary>Can I see what changes before I apply?</summary><p>Review the skills extracted from your résumé. In Simulator, compare two versions for the same role and check whether your edits describe your real work more clearly.</p></details>
+<details><summary>Who decides which applicants move forward?</summary><p>The recruiter reviews the submitted details and chooses whether to shortlist or reject an application. Pip can look up information and explain matches. It cannot submit applications or make hiring decisions.</p></details>
+<div class="actions"><a class="btn dark" href="#candidate-register">Create a candidate profile ↗</a><a class="btn" href="#recruiter-register">Start hiring ↗</a></div></section></main><footer>© 2026 TalentBridge AI<a href="#home">Back to top ↑</a></footer>`}
+function auth(role,mode){const c=role==='candidate',r=mode==='register',other=c?'recruiter':'candidate',name=c?'Candidate':'Recruiter';
+function field(label,ph,type='text'){return `<label>${label}<span><input required type="${type}" placeholder="${ph}" autocomplete="off" ${type==='password'?'name="pass"':''}>${type==='password'?'<button type="button" onclick="toggle(this)">Show</button>':''}</span></label>`}
+return `<header>${brand}<tb-theme></tb-theme><a href="#home">← &nbsp; Back home</a></header><main class="auth"><aside class="${c?'cand':'rec'}">${art()}<span class="eyebrow">For ${role}s</span><h2>Find the <i>right ${c?'job':'person'}.</i></h2><p>${c?'Match your skills to open roles and plan your next step.':'Review skills side by side and build your shortlist.'}</p>${tile(c)}</aside><section class="pane"><span class="eyebrow">${name} portal</span><h1>${r?'Create your account':'Welcome back'}</h1><p>${r?'Already have an account?':'New to TalentBridge?'} <a href="#${role}-${r?'login':'register'}">${r?'Sign in':'Create an account'}</a></p><form onsubmit="authenticate(event,'${role}')">${r?field('Full name','Your full name')+(c?'':field('Company name','Your company')):''}${field(c?'Email address':'Work email',c?'you@example.com':'you@company.com','email')}${field('Password',r?'Create a password':'Enter your password','password')}${r?field('Confirm password','Repeat your password','password'):''}${r?'':'<a class="forgot" href="#'+role+'-forgot">Forgot your password?</a>'}<button class="btn dark">${r?'Send verification code':'Sign in'} →</button><div class="note" role="status">${r?'':''}</div></form><a class="role" href="#${other}-${mode}">Switch to ${other} ↗</a></section></main>`}
+function verifySignup(form,role,data,challenge){
+ const pane=form.closest('.pane')
+ pane.querySelector('h1').textContent='Check your email'
+ pane.querySelector('p').textContent='Enter the six-digit code sent to '+data.email+'. It expires in five minutes.'
+ form.removeAttribute('onsubmit')
+ form.innerHTML='<label>Email verification code<span><input name="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="000000" required></span></label><button class="btn dark">Verify and sign in →</button><div class="note" role="status"></div><button type="button" id="resend">Resend code</button><button type="button" id="correctEmail">Change email</button>'
+ const input=form.elements.code, submit=form.querySelector('.btn'), resend=form.querySelector('#resend'), note=form.querySelector('.note')
+ let until=0,busy=false
+ function tick(){
+   if(!form.isConnected){clearInterval(timer);return}
+   const remaining=Math.max(0,Math.ceil((until-Date.now())/1000))
+   resend.disabled=busy||remaining>0
+   resend.textContent=remaining?'Resend in '+remaining+'s':'Resend code'
+ }
+ const timer=setInterval(tick,1000)
+ function countdown(){until=Date.now()+60000;tick();input.value='';input.focus()}
+ countdown()
+ form.querySelector('#correctEmail').onclick=()=>{if(!busy){clearInterval(timer);render()}}
+ async function request(again){
+   if(busy||again&&Date.now()<until)return
+   busy=true;submit.disabled=true;tick()
+   note.textContent=again?'Sending…':'Checking…'
+   try{
+     const r=await fetch(again?'/auth/'+role+'/register':'/auth/verify-email',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(again?data:{challenge,code:input.value.trim()})})
+     const result=await r.json()
+     if(!form.isConnected)return
+     if(!r.ok)throw Error(typeof result.detail==='string'?result.detail:'Enter a six-digit code.')
+     if(again){challenge=result.challenge;countdown();note.textContent='New code sent. Use the latest email.';return}
+     clearInterval(timer)
+     sessionStorage.setItem('tb',result.accessToken)
+     location.replace('./dashboard.html')
+   }catch(e){note.textContent=e.message;input.select()}
+   finally{busy=false;submit.disabled=false;tick()}
+ }
+ resend.onclick=()=>request(true)
+ form.onsubmit=e=>{e.preventDefault();request(false)}
+}
+async function authenticate(event,role){
+ event.preventDefault()
+ const form=event.currentTarget, button=form.querySelector('.btn'), note=form.querySelector('.note')
+ if(button.disabled)return
+ const fields=[...form.querySelectorAll('input')].map(el=>el.value)
+ const register=location.hash.endsWith("-register"), path=register?'register':'login'
+ const data={}
+ if(register){
+   data[role==='candidate'?'fullName':'recruiterName']=fields.shift().trim()
+   if(role==='recruiter')data.companyName=fields.shift().trim()
+   data.confirmPassword=fields.pop()
+ }
+ data.email=fields[0].trim()
+ data.password=fields[1]
+ if(!register&&fields[2])data.otp=fields[2].trim()
+ if(register&&data.password!==data.confirmPassword){note.textContent='Passwords do not match.';return}
+ button.disabled=true;note.textContent='Please wait…'
+ try{
+   const response=await fetch('/auth/'+role+'/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+   const body=await response.json()
+   if(response.status===403&&body.detail==="Authenticator code required"&&!form.querySelector('[name=otp]')){
+     button.insertAdjacentHTML('beforebegin','<label>Authenticator or recovery code<span><input name="otp" required autocomplete="one-time-code" maxlength="64"></span></label>')
+     form.elements.otp.focus();button.disabled=false;note.textContent="Use a fresh code. A recovery code disables MFA.";return
+   }
+   if(!response.ok)throw Error(Array.isArray(body.detail)?body.detail.map(e=>e.loc.at(-1)+' '+e.msg).join(', '):body.detail||'Unable to sign in')
+   if(!form.isConnected)return
+   if(register)return verifySignup(form,role,data,body.challenge)
+   sessionStorage.setItem('tb',body.accessToken)
+   location.replace('./dashboard.html')
+ }catch(e){note.textContent=e instanceof SyntaxError?'API unavailable. Check the FastAPI server.':e.message;button.disabled=false}
+}
+function toggle(b){let a=b.previousElementSibling;a.type=a.type==='password'?'text':'password';b.textContent=a.type==='password'?'Show':'Hide'}
+function recover(role){
+ return `<header>${brand}<tb-theme></tb-theme><a href="#${role}-login">← Back to sign in</a></header>
+ <main class="recovery"><h1>Reset your password</h1>
+ <p>Enter the email address you used to register.</p>
+ <form id="recoverRequest" onsubmit="recoverRequestSubmit(event)"><label>Email address<input name="email" required type="email" autocomplete="email"></label>
+ <button class="btn dark">Request reset code</button></form>
+ <form hidden id="recoverFinish" onsubmit="recoverFinishSubmit(event,'${role}')">
+ <label>Reset code<input required name="code" autocomplete="one-time-code"></label>
+ <label>New password<input required minlength="8" maxlength="72" type="password" autocomplete="new-password" name="password"></label>
+ <label>Confirm password<input required type="password" autocomplete="new-password" name="confirmPassword"></label>
+ <button class="btn dark">Reset password</button></form>
+ <p role="status" id="resetStatus"></p><a href="#${role}-login">Return to sign in →</a></main>`
+}
+async function resetSend(e,path,done){
+ e.preventDefault()
+ const form=e.currentTarget,button=form.querySelector('button'),note=document.getElementById('resetStatus')
+ const body=Object.fromEntries(new FormData(form))
+ if(body.password&&body.password!==body.confirmPassword){note.textContent="Passwords do not match.";return}
+ if(button.disabled)return
+ button.disabled=true
+ try{
+  const r=await fetch('/auth/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+  const result=await r.json()
+  if(!r.ok){note.textContent=typeof result.detail==="string"?result.detail:"Check the code and password length.";return}
+  if(form.isConnected)done(result,form,note)
+ }catch{note.textContent="Unable to reach the server. Try again."}finally{button.disabled=false}
+}
+function recoverRequestSubmit(e){
+ resetSend(e,"forgot-password",(result,form,note)=>{
+  form.hidden=true
+  document.getElementById('recoverFinish').hidden=false
+  note.textContent=result.demo?"Demo mode. If the account exists, copy the code from your backend terminal within 15 minutes.":"If the account exists, check your email for a code. It expires in 15 minutes."
+ })
+}
+function recoverFinishSubmit(e,role){
+ resetSend(e,"reset-password",(_,form,note)=>{
+  form.reset();form.hidden=true
+  sessionStorage.removeItem("tb")
+  Object.keys(sessionStorage).filter(k=>k.startsWith("tb-chat-")).forEach(k=>sessionStorage.removeItem(k))
+  note.textContent="Password changed. Sign in with your new password."
+ })
+}
+
+function render(){let route=location.hash.slice(1),match=/^(candidate|recruiter)-(login|register|forgot)$/.exec(route);document.getElementById('root').innerHTML=match?(match[2]==="forgot"?recover(match[1]):auth(match[1],match[2])):home();setupDeck()
+ if(sessionStorage.getItem("tb")){
+   const logo=document.querySelector("header .brand")
+   if(logo)logo.href="./dashboard.html"
+   const sign=document.querySelector('header nav a[href="#candidate-login"]')
+   if(sign){sign.href="./dashboard.html";sign.textContent="Dashboard ↗"}
+ }
+ if(match){
+   const pw=document.querySelector(match[2]==="register"?'input[name=pass]':'#recoverFinish [name=password]')
+   if(pw){
+     pw.autocomplete="new-password"
+     const help=document.createElement("div")
+     help.className="pwRules";help.id="strength"
+     pw.setAttribute("aria-describedby","strength")
+     pw.closest("label").after(help)
+     function validate(){
+       const v=pw.value
+       const rules=[["8+ characters",[...v].length>=8],["Uppercase",/\p{Lu}/u.test(v)],["Lowercase",/\p{Ll}/u.test(v)],["Number",/\p{Nd}/u.test(v)],["Symbol",/[^\p{L}\p{N}\s]/u.test(v)]]
+       const long=new TextEncoder().encode(v).length>72
+       help.innerHTML=rules.map(([name,ok])=>'<span class="'+(ok?'met':'')+'">'+(ok?'✓ ':'○ ')+name+'</span>').join('')
+       pw.setCustomValidity(long?"Use at most 72 UTF-8 bytes.":rules.every(r=>r[1])?"":"Complete all five password requirements.")
+     }
+     pw.oninput=validate;validate()
+   }
+ }
+ const target=document.getElementById(route);if(target)target.scrollIntoView({behavior:calm?'instant':'smooth'});else window.scrollTo(0,0)}
+document.addEventListener("pointerdown",event=>{
+ if(event.pointerType==="mouse")return
+ const card=event.target.closest("#story article")
+ if(!card)return
+ card.classList.add("touched")
+ setTimeout(()=>card.classList.remove("touched"),420)
+})
+onhashchange=render;render()
+</script></body></html>

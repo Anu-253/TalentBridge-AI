@@ -1,0 +1,21 @@
+dialog.reviewSheet{width:min(540px,94vw);max-height:90dvh;padding:26px;margin:auto;position:fixed;inset:0;background:white;color:#1b1b28;border:1px solid #e3e2eb;border-radius:22px;overflow:auto;box-shadow:0 30px 90px #17163130;text-align:left;font:15px/1.45 Arial,sans-serif}
+.reviewSheet::backdrop{background:#17162977;backdrop-filter:blur(6px)}
+.reviewSheet h2{margin:6px 0;font-size:26px;letter-spacing:-.04em}
+.reviewSheet small{color:#6554a5;text-transform:uppercase;letter-spacing:2px}
+.reviewSheet form,.reviewSheet .pair{display:grid;gap:14px;margin:14px 0}
+.reviewSheet .pair{grid-template-columns:repeat(2,minmax(0,1fr));margin:0}
+.reviewSheet label{font-size:14px;font-weight:600}
+dialog.reviewSheet :is(input,select,textarea){margin-top:5px;font:15px Arial;box-sizing:border-box;display:block;border:1px solid #d6d6e0;border-radius:10px;padding:11px;width:100%;background:#fafafe;color:inherit}
+dialog.reviewSheet button{width:100%;padding:12px;border-radius:10px;border:1px solid #dadbe5}
+.reviewSheet p{font-size:14px;margin:6px 0;color:#55566c}
+dialog.reviewSheet .confirm{background:#212131;color:white}
+.reviewSheet a{color:#504298;text-decoration:underline}
+.skillSet,.actionsRow{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.skillSet span,.portal .stage{font-weight:500;font-size:14px;background:#e1f5ef;color:#175c51;border-radius:20px;padding:5px 12px}
+.portal .assessment h4{margin:16px 0 8px;font-weight:550}
+.assessment h4:nth-of-type(2)+.skillSet span{background:#efeaff;color:#584095}
+.extraction dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr));gap:18px;margin:22px 0}
+.extraction dd{margin:4px 0;font-weight:550}
+.extraction dt{font-size:14px;color:#646477}
+@media(max-width:540px){.reviewSheet .pair{grid-template-columns:1fr}}
+@media print{body:has(.printing) .portal :is(header,nav,aside),body:has(.printing) .portal main>:not(.printing),.printing :is(details,.actionsRow){display:none!important}.portal article.printing{border:none;box-shadow:none}}

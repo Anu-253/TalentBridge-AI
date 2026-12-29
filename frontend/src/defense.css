@@ -1,0 +1,127 @@
+.defense,
+.practice {
+  margin-top: 20px;
+  border-radius: 18px;
+  border: 1px solid #528b863d;
+  background: linear-gradient(120deg, #67c7b320, #7e97bf09);
+  padding: clamp(14px, 3vw, 26px);
+  display: grid;
+  gap: 14px;
+  overflow-wrap: anywhere;
+}
+.defense > * {
+  min-width: 0;
+}
+.defense .practice {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: none;
+}
+.defhead,
+.defcontrols {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.defhead {
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+.defhead small,
+.defcontrols .solid {
+  margin-left: auto;
+}
+.defense > button {
+  justify-self: start;
+}
+.defense h3,
+.practice h3 {
+  font-size: clamp(18px, 2vw, 23px);
+  line-height: 1.36;
+  margin: 6px 0;
+}
+.defense textarea {
+  width: 100%;
+  box-sizing: border-box;
+  resize: vertical;
+  font: inherit;
+  line-height: 1.55;
+}
+.defense a,
+.defense summary {
+  font-weight: 550;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.defense .voice {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border-radius: 50%;
+}
+.defense .voice[aria-pressed="true"] {
+  background: #9e3150;
+  color: white;
+}
+.rounds,
+.cue {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.rounds i {
+  flex: 1;
+  height: 5px;
+  background: #809d9c40;
+  border-radius: 5px;
+}
+.rounds .lit {
+  background: #299584;
+}
+.cue strong {
+  flex: 1;
+}
+.cue progress {
+  width: 32%;
+  accent-color: #258876;
+}
+.roundreview {
+  margin: 14px 0;
+  padding: 15px;
+  border-left: 3px solid #60bca8;
+}
+.roundreview blockquote {
+  margin: 14px 0;
+  white-space: pre-wrap;
+  background: #85aaa522;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.portal section.defense, .portal section.practice {
+  padding:clamp(16px,2.4vw,30px);
+  border:1px solid #548f8659;
+  color:inherit;
+  grid-template-columns:minmax(0,1fr);
+  gap:18px;
+  margin:18px 0 0;
+}
+.portal .defense .defhead {color:#115d54;font-size:18px}
+html[data-theme=dark] .portal .defense .defhead {color:#9ae9d5}
+.portal .defense small,.portal .defense a,.portal .proofgrid small {
+  text-transform:none;letter-spacing:normal;line-height:1.5;overflow-wrap:anywhere;
+}
+.portal .defense a {display:inline-block;font-size:14px;max-width:100%;text-underline-offset:3px}
+.portal .defense h3 {max-width:65ch;margin:8px 0;line-height:1.4}
+.portal .defense textarea {min-height:130px;max-width:100%}
+.portal .defense .defcontrols {row-gap:14px}
+.portal .defense .rounds .lit {background:var(--accent,#178474)}
+@media(max-width:520px){
+ .portal .defense .defhead small {width:100%;margin:0}
+ .portal .defense .defcontrols .solid {width:100%}
+}
